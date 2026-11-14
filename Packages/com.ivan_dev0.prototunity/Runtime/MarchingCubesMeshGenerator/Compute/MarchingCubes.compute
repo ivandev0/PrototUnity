@@ -14,18 +14,18 @@ uint3 numPointsPerAxis;
 
 const int isoLevel = 0;
 
-float3 coordToWorld(int3 coord)
+float3 coordToWorld(uint3 coord)
 {
     return coord - ((numPointsPerAxis - 1.0f) * 0.5f);
 }
 
-float sampleDensity(int3 coord)
+float sampleDensity(uint3 coord)
 {
-    coord = max(0, min(coord, numPointsPerAxis));
+    coord = max(uint3(0, 0, 0), min(coord, numPointsPerAxis));
     return points[coord];
 }
 
-float3 interpolateVerts(int3 v1, int3 v2)
+float3 interpolateVerts(uint3 v1, uint3 v2)
 {
     float3 posA = coordToWorld(v1);
     float3 posB = coordToWorld(v2);
@@ -50,15 +50,15 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     }
 
     // 8 corners of the current cube
-    int3 cubeCoordinates[8] = {
-        id + int3(0, 0, 0),
-        id + int3(1, 0, 0),
-        id + int3(1, 0, 1),
-        id + int3(0, 0, 1),
-        id + int3(0, 1, 0),
-        id + int3(1, 1, 0),
-        id + int3(1, 1, 1),
-        id + int3(0, 1, 1),
+    uint3 cubeCoordinates[8] = {
+        id + uint3(0, 0, 0),
+        id + uint3(1, 0, 0),
+        id + uint3(1, 0, 1),
+        id + uint3(0, 0, 1),
+        id + uint3(0, 1, 0),
+        id + uint3(1, 1, 0),
+        id + uint3(1, 1, 1),
+        id + uint3(0, 1, 1),
     };
 
     // Calculate unique index for each cube configuration.
@@ -79,14 +79,14 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     for (int i = 0; i < 16; i = i + 3)
     {
         if (triangleIndices[i] == -1) break;
-        int3 pointA1 = cubeCoordinates[cornerIndexAFromEdge[triangleIndices[i]]];
-        int3 pointA2 = cubeCoordinates[cornerIndexBFromEdge[triangleIndices[i]]];
+        uint3 pointA1 = cubeCoordinates[cornerIndexAFromEdge[triangleIndices[i]]];
+        uint3 pointA2 = cubeCoordinates[cornerIndexBFromEdge[triangleIndices[i]]];
 
-        int3 pointB1 = cubeCoordinates[cornerIndexAFromEdge[triangleIndices[i + 1]]];
-        int3 pointB2 = cubeCoordinates[cornerIndexBFromEdge[triangleIndices[i + 1]]];
+        uint3 pointB1 = cubeCoordinates[cornerIndexAFromEdge[triangleIndices[i + 1]]];
+        uint3 pointB2 = cubeCoordinates[cornerIndexBFromEdge[triangleIndices[i + 1]]];
 
-        int3 pointC1 = cubeCoordinates[cornerIndexAFromEdge[triangleIndices[i + 2]]];
-        int3 pointC2 = cubeCoordinates[cornerIndexBFromEdge[triangleIndices[i + 2]]];
+        uint3 pointC1 = cubeCoordinates[cornerIndexAFromEdge[triangleIndices[i + 2]]];
+        uint3 pointC2 = cubeCoordinates[cornerIndexBFromEdge[triangleIndices[i + 2]]];
 
         Triangle tri;
         tri.vertexA = interpolateVerts(pointA1, pointA2);
