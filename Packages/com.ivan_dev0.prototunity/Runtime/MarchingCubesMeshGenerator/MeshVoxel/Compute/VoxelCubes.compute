@@ -10,8 +10,6 @@ AppendStructuredBuffer<Voxel> voxels;
 Texture3D<float> points;
 uint numPointsPerAxis;
 
-const int isoLevel = 0;
-
 float3 coordToWorld(int3 coord)
 {
     return coord - ((numPointsPerAxis - 1.0) * 0.5f);
