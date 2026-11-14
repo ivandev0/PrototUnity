@@ -40,12 +40,12 @@ void setModification(uint3 id, float before, float after)
 
 void fillDugTexture(uint3 id, float oldValue, float newValue)
 {
-    // Density > 0 is empty space. Filling the point back makes it not dug anymore.
-    if (newValue <= 0)
+    // Density > 0 is solid, density <= 0 is empty space. Filling the point back makes it not dug anymore.
+    if (newValue > 0)
     {
         dugArea[id] = 0u;
     }
-    else if (oldValue <= 0)
+    else if (oldValue > 0)
     {
         dugArea[id] = 1u;
     }
@@ -75,7 +75,7 @@ void CSMain(int3 id : SV_DispatchThreadID)
     float newValue = min(1, max(-1, oldValue + valueToApply));
     
     // If the terraform pass the 0 threshold then round it to the closest end.
-    // This way terraform feels the same when subtracting (from -1 to 0) or adding (from 1 to 0)
+    // This way terraform feels the same when digging (from 1 to 0) or filling (from -1 to 0)
     if (oldValue <= 0 && newValue > 0) newValue = 1;
     if (oldValue >= 0 && newValue < 0) newValue = -1;
     

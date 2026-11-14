@@ -55,7 +55,7 @@ Shader "Unlit/TextureViewer3D"
             {
                 float3 uv3 = float3(i.uv.xy, sliceDepth);
                 float val = DisplayTexture.SampleLevel(samplerDisplayTexture, uv3, 0);
-                fixed4 col = val < 0;
+                fixed4 col = val > 0;
 
                 return col;
             }

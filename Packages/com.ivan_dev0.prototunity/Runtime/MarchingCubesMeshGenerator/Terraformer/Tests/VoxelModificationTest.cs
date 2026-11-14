@@ -19,7 +19,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.Terraformer.Tests {
 
 		private void OnVoxelsModifiedEvent(AbstractMeshGenerator.Modification[] modifications) {
 			foreach (var modification in modifications) {
-				if (modification is { after: > 0, before: < 0 }) {
+				if (modification is { before: > 0, after: <= 0 }) {
 					var newObject = Instantiate(prefab);
 					var cube = newObject.transform.GetChild(0);
 					cube.localPosition = modification.position;

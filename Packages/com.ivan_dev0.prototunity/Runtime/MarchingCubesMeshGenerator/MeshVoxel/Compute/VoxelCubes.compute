@@ -34,7 +34,7 @@ bool isInsideMesh(uint3 position)
                 if (j + position.y < 0 || position.y + j >= numPointsPerAxis) return false;
                 if (k + position.z < 0 || position.z + k >= numPointsPerAxis) return false;
 
-                if (points[position + int3(i, j, k)] > 0)
+                if (points[position + int3(i, j, k)] <= 0)
                 {
                     return false;
                 }
@@ -54,7 +54,7 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     }
 
     float density = sampleDensity(id);
-    if (density > 0) return;
+    if (density <= 0) return;
     
     if (isInsideMesh(id)) return;
 

@@ -35,10 +35,11 @@ namespace PrototUnity.MarchingCubesMeshGenerator.Terraformer.Tests {
 			hasHit = true;
 			hitPoint = terraformPoint;
 
+			// Positive density is solid: left button digs (subtracts), right button fills (adds)
 			if (Mouse.current.leftButton.isPressed) {
-				meshGenerator.Terraform(hitPoint, terraformWeight, terraformRadius);
-			} else if (Mouse.current.rightButton.isPressed) {
 				meshGenerator.Terraform(hitPoint, -terraformWeight, terraformRadius);
+			} else if (Mouse.current.rightButton.isPressed) {
+				meshGenerator.Terraform(hitPoint, terraformWeight, terraformRadius);
 			}
 		}
 

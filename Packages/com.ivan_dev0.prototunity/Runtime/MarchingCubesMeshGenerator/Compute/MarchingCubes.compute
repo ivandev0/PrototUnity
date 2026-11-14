@@ -66,14 +66,14 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     // A value of 0 means cube is entirely inside surface; 255 entirely outside.
     // The value is used to look up the edge table, which indicates which edges of the cube are cut by the isosurface.
     int cubeIndex = 0;
-    if (points[cubeCoordinates[0]] < isoLevel) cubeIndex |= 1;
-    if (points[cubeCoordinates[1]] < isoLevel) cubeIndex |= 2;
-    if (points[cubeCoordinates[2]] < isoLevel) cubeIndex |= 4;
-    if (points[cubeCoordinates[3]] < isoLevel) cubeIndex |= 8;
-    if (points[cubeCoordinates[4]] < isoLevel) cubeIndex |= 16;
-    if (points[cubeCoordinates[5]] < isoLevel) cubeIndex |= 32;
-    if (points[cubeCoordinates[6]] < isoLevel) cubeIndex |= 64;
-    if (points[cubeCoordinates[7]] < isoLevel) cubeIndex |= 128;
+    if (points[cubeCoordinates[0]] > isoLevel) cubeIndex |= 1;
+    if (points[cubeCoordinates[1]] > isoLevel) cubeIndex |= 2;
+    if (points[cubeCoordinates[2]] > isoLevel) cubeIndex |= 4;
+    if (points[cubeCoordinates[3]] > isoLevel) cubeIndex |= 8;
+    if (points[cubeCoordinates[4]] > isoLevel) cubeIndex |= 16;
+    if (points[cubeCoordinates[5]] > isoLevel) cubeIndex |= 32;
+    if (points[cubeCoordinates[6]] > isoLevel) cubeIndex |= 64;
+    if (points[cubeCoordinates[7]] > isoLevel) cubeIndex |= 128;
 
     int triangleIndices[16] = triangulation[cubeIndex];
     for (int i = 0; i < 16; i = i + 3)

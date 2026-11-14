@@ -8,9 +8,7 @@ float calculateDensity(int3 cell)
 {
     float3 worldPos = cell / float(textureSize - 1.0) - 0.5f;
     float radiusD = radius / float(textureSize);
-    float density = length(worldPos) / radiusD - 1.0f;
-
-    return density;
+    return length(worldPos) > radiusD ? -1.0f : 1.0f;
 }
 
 static const int numThreads = 8;
