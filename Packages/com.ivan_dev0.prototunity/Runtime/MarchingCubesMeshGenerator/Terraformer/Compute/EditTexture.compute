@@ -72,7 +72,7 @@ void CSMain(int3 id : SV_DispatchThreadID)
     float brushWeight = 1 - smoothstep(brushRadius * 0.7, brushRadius, dst);
     float valueToApply = weight * deltaTime * brushWeight;
     float oldValue = points[id];
-    float newValue = min(1, max(-1, oldValue + valueToApply));
+    float newValue = clamp(oldValue + valueToApply, -1, 1);
     
     // If the terraform pass the 0 threshold then round it to the closest end.
     // This way terraform feels the same when digging (from 1 to 0) or filling (from -1 to 0)

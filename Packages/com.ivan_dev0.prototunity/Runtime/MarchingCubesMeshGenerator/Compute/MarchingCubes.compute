@@ -21,7 +21,7 @@ float3 coordToWorld(uint3 coord)
 
 float sampleDensity(uint3 coord)
 {
-    coord = max(uint3(0, 0, 0), min(coord, numPointsPerAxis));
+    coord = clamp(coord, 0, int3(numPointsPerAxis) - 1);
     return points[coord];
 }
 
