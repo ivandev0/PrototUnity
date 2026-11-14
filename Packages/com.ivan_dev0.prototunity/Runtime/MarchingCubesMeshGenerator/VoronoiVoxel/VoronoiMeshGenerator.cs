@@ -16,8 +16,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 		private int NumVoxels => NumPointsPerAxis * NumPointsPerAxis * NumPointsPerAxis;
 		
 		private struct Voxel {
-			private uint id;
-			private Vector3 position;
+			private Vector3Int id;
 		}
 
 		private ComputeBuffer voxelCountBuffer;
@@ -56,6 +55,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 			voronoiMaterial.SetBuffer(idsToRenderID, voxelsBuffer);
 			colorTexture = VoronoiGenerator.Utils.CreateRandomColors(0, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			voronoiMaterial.SetTexture(colorsID, colorTexture);
+			voronoiMaterial.SetVector(numPointsPerAxisID, new Vector3(NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis));
 			voronoiMaterial.SetVector(colorSizeID, new Vector4(NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis, 0));
 			voronoiMaterial.SetBuffer(cellsID, voronoiGenerator.VoronoiCellsBuffer);
 			voronoiMaterial.SetBuffer(verticesID, voronoiGenerator.VoronoiVerticesBuffer);
@@ -95,7 +95,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 			var numVoxels = NumPointsPerAxis;
 			voxelsBuffer.SetCounterValue(0);
 			voxelShader.SetBuffer(0, voxelsID, voxelsBuffer);
-			voxelShader.SetInt(numPointsPerAxisID, numVoxels);
+			voxelShader.SetInts(numPointsPerAxisID, numVoxels, numVoxels, numVoxels);
 			ComputeHelper.Dispatch(voxelShader, numVoxels, numVoxels, numVoxels);
 		}
 

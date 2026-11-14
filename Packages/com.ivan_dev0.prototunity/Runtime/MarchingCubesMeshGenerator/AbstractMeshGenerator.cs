@@ -135,7 +135,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 
 			trianglesBuffer.SetCounterValue(0);
 			triangleShader.SetBuffer(0, trianglesID, trianglesBuffer);
-			triangleShader.SetInt(numPointsPerAxisID, NumPointsPerAxis);
+			triangleShader.SetInts(numPointsPerAxisID, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 
 			ComputeHelper.Dispatch(triangleShader, numberOfCubesPerAxis, numberOfCubesPerAxis, numberOfCubesPerAxis);
 		}

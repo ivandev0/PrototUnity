@@ -13,8 +13,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		[SerializeField] private bool differentHeight;
 		
 		private struct Voxel {
-			private uint id;
-			private Vector3 position;
+			private Vector3Int id;
 		}
 
 		private ComputeBuffer voxelsBuffer;
@@ -64,6 +63,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			propertyBlock.SetBuffer(voxelsID, voxelsBuffer);
 			colorTexture = VoronoiGenerator.Utils.CreateRandomColors(0, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			propertyBlock.SetTexture(colorsID, colorTexture);
+			propertyBlock.SetVector(numPointsPerAxisID, new Vector3(NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis));
 			propertyBlock.SetVector(colorSizeID, new Vector4(colorTexture.width, colorTexture.height, colorTexture.depth, 0));
 
 			var voxelSize = Scale;
@@ -95,7 +95,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		private void GenerateVoxels() {
 			voxelsBuffer.SetCounterValue(0);
 			voxelShader.SetBuffer(0, voxelsID, voxelsBuffer);
-			voxelShader.SetInt(numPointsPerAxisID, NumPointsPerAxis);
+			voxelShader.SetInts(numPointsPerAxisID, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			ComputeHelper.Dispatch(voxelShader, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			// `CopyCount` fills `instanceCount`. Happens on GPU
 			GraphicsBuffer.CopyCount(voxelsBuffer, drawArgsBuffer, sizeof(uint));

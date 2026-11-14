@@ -1,27 +1,23 @@
 #ifndef VORONOI
 #define VORONOI
 
+#include "Packages/com.ivan_dev0.prototunity/Runtime/MarchingCubesMeshGenerator/MeshVoxel/Compute/VoxelUtils.compute"
+
 struct VoronoiCell
 {
     uint vertexCount;
     uint vertexStart;
 };
 
-struct Voxel
-{
-    uint id;
-    float3 position;
-};
-
 StructuredBuffer<Voxel> idsToRender;
 StructuredBuffer<VoronoiCell> cells;
 StructuredBuffer<float3> vertices;
 Texture3D colors;
-float4 colorSize;
+float4 colorSize; // TODO replace with numPointsPerAxis
 
 void GetVoxelPosition_float(float3 meshPositionOS, uint instanceID, uint vertexID, out float3 result)
 {
-    uint idOfCell = idsToRender[instanceID].id;
+    uint idOfCell = voxelIdToIndex(idsToRender[instanceID]);
     VoronoiCell cell = cells[idOfCell];
     if (vertexID >= cell.vertexCount)
     {
@@ -33,7 +29,7 @@ void GetVoxelPosition_float(float3 meshPositionOS, uint instanceID, uint vertexI
 
 void GetVoxelNormal_float(float3 normal, uint instanceID, uint vertexID, out float3 result)
 {
-    uint idOfCell = idsToRender[instanceID].id;
+    uint idOfCell = voxelIdToIndex(idsToRender[instanceID]);
     VoronoiCell cell = cells[idOfCell];
     if (vertexID >= cell.vertexCount)
     {
@@ -68,12 +64,8 @@ void GetVoxelNormal_float(float3 normal, uint instanceID, uint vertexID, out flo
 
 void GetColor_float(uint instanceID, out float4 color)
 {
-    uint idOfCell = idsToRender[instanceID].id;
-    uint width = colorSize.x, height = colorSize.y;
-    int x = idOfCell % width;
-    int y = (idOfCell / width) % height;
-    int z = idOfCell / (width * height);
-    color = colors.Load(int4(x, y, z, 0));
+    uint3 idOfCell = idsToRender[instanceID].id;
+    color = colors.Load(int4(idOfCell, 0));
 }
 
 #endif

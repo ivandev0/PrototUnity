@@ -10,13 +10,13 @@ struct Triangle
 
 AppendStructuredBuffer<Triangle> triangles;
 Texture3D<float> points;
-uint numPointsPerAxis;
+uint3 numPointsPerAxis;
 
 const int isoLevel = 0;
 
 float3 coordToWorld(int3 coord)
 {
-    return coord - ((numPointsPerAxis - 1.0) * 0.5f);
+    return coord - ((numPointsPerAxis - 1.0f) * 0.5f);
 }
 
 float sampleDensity(int3 coord)
@@ -44,7 +44,7 @@ float3 interpolateVerts(int3 v1, int3 v2)
 void CSMain(uint3 id : SV_DispatchThreadID)
 {
     // Stop one point before the end because voxel includes neighbouring points
-    if (id.x >= numPointsPerAxis - 1 || id.y >= numPointsPerAxis - 1 || id.z >= numPointsPerAxis - 1)
+    if (any(id >= numPointsPerAxis - 1))
     {
         return;
     }

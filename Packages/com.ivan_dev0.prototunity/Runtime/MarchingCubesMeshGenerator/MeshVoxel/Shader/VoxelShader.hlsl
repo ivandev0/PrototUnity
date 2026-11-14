@@ -2,27 +2,16 @@
 #define VOXELS
 
 #include "Packages/com.ivan_dev0.prototunity/Runtime/CutThrough/Shader/CutThrough.hlsl"
-
-struct Voxel
-{
-    uint id;
-    float3 position;
-};
+#include "Packages/com.ivan_dev0.prototunity/Runtime/MarchingCubesMeshGenerator/MeshVoxel/Compute/VoxelUtils.compute"
 
 StructuredBuffer<Voxel> voxels;
-Texture3D<float> points;
 Texture3D colors;
-float4 colorSize;
+float4 colorSize; // TODO replace with numPointsPerAxis
 Texture2D<float> heights;
 
-int3 IdToCoord(uint instanceID)
+uint3 IdToCoord(uint instanceID)
 {
-    uint idOfCell = voxels[instanceID].id;
-    uint width = colorSize.x, height = colorSize.y;
-    int x = idOfCell % width;
-    int y = (idOfCell / width) % height;
-    int z = idOfCell / (width * height);
-    return int3(x, y, z); 
+    return voxels[instanceID].id;
 }
 
 // Same idea as `CutThrough_float`, but instead of discarding pixels it scales down voxels inside the cut through.
@@ -46,14 +35,14 @@ void GetVoxelPositionScaled_float(float3 positionOS, float3 voxelPosition, float
 
 void GetVoxelPosition_float(uint instanceId, float3 positionOS, out float3 voxelPosition)
 {
-    int3 coord = IdToCoord(instanceId);
+    uint3 coord = IdToCoord(instanceId);
     float height = heights.Load(int3(coord[0], coord[2], 0));
-    voxelPosition = positionOS + voxels[instanceId].position + float3(0, height, 0);
+    voxelPosition = positionOS + voxelPositionWS(voxels[instanceId]) + float3(0, height, 0);
 }
 
 void HideFacesInsideVolume_float(uint instanceId, float3 positionWS, float3 normalWS, out float3 voxelPosition)
 {
-    int3 coord = IdToCoord(instanceId);
+    uint3 coord = IdToCoord(instanceId);
     int3 neighbor = coord + int3(round(normalWS));
     bool neighborIsInside = all(neighbor >= 0) && all(neighbor < int3(colorSize.xyz));
     bool faceMustBeHidden = neighborIsInside && points.Load(int4(neighbor, 0)) > 0;
@@ -63,7 +52,7 @@ void HideFacesInsideVolume_float(uint instanceId, float3 positionWS, float3 norm
 
 void GetColor_float(uint instanceID, out float4 color)
 {
-    int3 coord = IdToCoord(instanceID);
+    uint3 coord = IdToCoord(instanceID);
     color = colors.Load(int4(coord, 0));
 }
 
@@ -73,7 +62,7 @@ Texture3D<uint> dugArea; // 1 - the point was dug, 0 - otherwise
 float showOnlyCaves;
 
 // The voxel is a wall of a cave if at least one of its neighbours was dug
-bool IsCaveVoxel(int3 coord)
+bool IsCaveVoxel(uint3 coord)
 {
     for (int i = -1; i <= 1; ++i)
     {
@@ -91,7 +80,7 @@ bool IsCaveVoxel(int3 coord)
 }
 
 // When only caves must be shown (e.g. the target is underground) hide all voxels except the walls of caves
-bool ShowOnlyCave(int3 coord)
+bool ShowOnlyCave(uint3 coord)
 {
     // Keep the shadow caster untouched, so light does not pass through the hidden voxels
     #if !defined(SHADERPASS) || !defined(SHADERPASS_SHADOWCASTER) || SHADERPASS != SHADERPASS_SHADOWCASTER
@@ -103,7 +92,7 @@ bool ShowOnlyCave(int3 coord)
 
 void ShowOnlyCave_float(uint instanceId, float3 positionWS, out float3 voxelPosition)
 {
-    int3 coord = IdToCoord(instanceId);
+    uint3 coord = IdToCoord(instanceId);
     voxelPosition = ShowOnlyCave(coord) ? float3(0, 0, 0) : positionWS;
 }
 

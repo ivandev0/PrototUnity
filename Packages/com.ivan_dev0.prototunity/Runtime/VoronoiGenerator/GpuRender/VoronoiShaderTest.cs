@@ -9,17 +9,15 @@ namespace PrototUnity.VoronoiGenerator.GpuRender {
 
 		private struct Voxel
 		{
-			uint id;
-			Vector3 position;
+			Vector3Int id;
 
-			public Voxel(uint id, Vector3 position) {
+			public Voxel(Vector3Int id) {
 				this.id = id;
-				this.position = position;
 			}
 		};
 		
 		[SerializeField] private bool renderAll = true;
-		[SerializeField] private uint[] ids;
+		[SerializeField] private Vector3Int[] ids;
 
 		[CanBeNull] private ComputeBuffer buffer;
 		
@@ -30,8 +28,13 @@ namespace PrototUnity.VoronoiGenerator.GpuRender {
 				var size = voronoiGenerator.Size.x * voronoiGenerator.Size.y * voronoiGenerator.Size.z;
 				buffer = new ComputeBuffer(size, Marshal.SizeOf(typeof(Voxel)), ComputeBufferType.Structured);
 				var allIds = new Voxel[size];
-				for (uint i = 0; i < size; i++) {
-					allIds[i] = new Voxel(i, Vector3.zero);
+				for (var i = 0; i < voronoiGenerator.Size.x; i++) {
+					for (var j = 0; j < voronoiGenerator.Size.y; j++) {
+						for (var k = 0; k < voronoiGenerator.Size.z; k++) {
+							var index = i + j * voronoiGenerator.Size.x + k * voronoiGenerator.Size.x * voronoiGenerator.Size.y;
+							allIds[index] = new Voxel(new Vector3Int(i, j, k));
+						}
+					}
 				}
 				buffer.SetData(allIds);
 				voronoiGPURender.SetSpecificIdsToRender(buffer);
@@ -41,7 +44,7 @@ namespace PrototUnity.VoronoiGenerator.GpuRender {
 				buffer = new ComputeBuffer(ids.Length, Marshal.SizeOf(typeof(Voxel)));
 				var filteredIds = new Voxel[ids.Length];
 				for (var i = 0; i < ids.Length; i++) {
-					filteredIds[i] = new Voxel(ids[i], Vector3.zero);
+					filteredIds[i] = new Voxel(ids[i]);
 				}
 				buffer.SetData(filteredIds);
 				voronoiGPURender.SetSpecificIdsToRender(buffer);

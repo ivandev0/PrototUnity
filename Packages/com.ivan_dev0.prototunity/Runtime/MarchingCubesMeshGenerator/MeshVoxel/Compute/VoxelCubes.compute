@@ -1,23 +1,12 @@
 #pragma kernel CSMain
 
-struct Voxel
-{
-    uint id;
-    float3 position;
-};
+#include "Packages/com.ivan_dev0.prototunity/Runtime/MarchingCubesMeshGenerator/MeshVoxel/Compute/VoxelUtils.compute"
 
 AppendStructuredBuffer<Voxel> voxels;
-Texture3D<float> points;
-uint numPointsPerAxis;
 
-float3 coordToWorld(int3 coord)
+float sampleDensity(uint3 coord)
 {
-    return coord - ((numPointsPerAxis - 1.0) * 0.5f);
-}
-
-float sampleDensity(int3 coord)
-{
-    coord = max(0, min(coord, numPointsPerAxis));
+    coord = max(uint3(0, 0, 0), min(coord, numPointsPerAxis));
     return points[coord];
 }
 
@@ -30,9 +19,9 @@ bool isInsideMesh(uint3 position)
             for (int k = -1; k < 2; ++k)
             {
                 // Outside the texture is empty space, so voxels on the border stay visible.
-                if (i + position.x < 0 || position.x + i >= numPointsPerAxis) return false;
-                if (j + position.y < 0 || position.y + j >= numPointsPerAxis) return false;
-                if (k + position.z < 0 || position.z + k >= numPointsPerAxis) return false;
+                if (i + position.x < 0 || position.x + i >= numPointsPerAxis.x) return false;
+                if (j + position.y < 0 || position.y + j >= numPointsPerAxis.y) return false;
+                if (k + position.z < 0 || position.z + k >= numPointsPerAxis.z) return false;
 
                 if (points[position + int3(i, j, k)] <= 0)
                 {
@@ -48,7 +37,7 @@ bool isInsideMesh(uint3 position)
 [numthreads(8,8,8)]
 void CSMain(uint3 id : SV_DispatchThreadID)
 {
-    if (id.x >= numPointsPerAxis || id.y >= numPointsPerAxis || id.z >= numPointsPerAxis)
+    if (any(id >= numPointsPerAxis))
     {
         return;
     }
@@ -59,7 +48,6 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     if (isInsideMesh(id)) return;
 
     Voxel voxel;
-    voxel.id = id.x + id.y * numPointsPerAxis + id.z * numPointsPerAxis * numPointsPerAxis;
-    voxel.position = coordToWorld(id);
+    voxel.id = id;
     voxels.Append(voxel);
 }
