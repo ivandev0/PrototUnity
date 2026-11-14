@@ -74,6 +74,11 @@ void CSMain(int3 id : SV_DispatchThreadID)
     float oldValue = points[id];
     float newValue = min(1, max(-1, oldValue + valueToApply));
     
+    // If the terraform pass the 0 threshold then round it to the closest end.
+    // This way terraform feels the same when subtracting (from -1 to 0) or adding (from 1 to 0)
+    if (oldValue <= 0 && newValue > 0) newValue = 1;
+    if (oldValue >= 0 && newValue < 0) newValue = -1;
+    
     fillDugTexture(id, oldValue, newValue);
     setModification(id, oldValue, newValue);
     points[id] = newValue;
