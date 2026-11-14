@@ -29,7 +29,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 		private static readonly int voxelsID = Shader.PropertyToID("voxels");
 		private static readonly int numPointsPerAxisID = Shader.PropertyToID("numPointsPerAxis");
 		private static readonly int colorsID = Shader.PropertyToID("colors");
-		private static readonly int colorSizeID = Shader.PropertyToID("colorSize");
 		private static readonly int cellsID = Shader.PropertyToID("cells");
 		private static readonly int verticesID = Shader.PropertyToID("vertices");
 		private static readonly int idsToRenderID = Shader.PropertyToID("idsToRender");
@@ -56,7 +55,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 			colorTexture = VoronoiGenerator.Utils.CreateRandomColors(0, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			voronoiMaterial.SetTexture(colorsID, colorTexture);
 			voronoiMaterial.SetVector(numPointsPerAxisID, new Vector3(NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis));
-			voronoiMaterial.SetVector(colorSizeID, new Vector4(NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis, 0));
 			voronoiMaterial.SetBuffer(cellsID, voronoiGenerator.VoronoiCellsBuffer);
 			voronoiMaterial.SetBuffer(verticesID, voronoiGenerator.VoronoiVerticesBuffer);
 			

@@ -15,7 +15,6 @@ namespace PrototUnity.VoronoiGenerator.GpuRender {
 		private static readonly int cellsID = Shader.PropertyToID("cells");
 		private static readonly int verticesID = Shader.PropertyToID("vertices");
 		private static readonly int colorsID = Shader.PropertyToID("colors");
-		private static readonly int colorSizeID = Shader.PropertyToID("colorSize");
 		private static readonly int numPointsPerAxisID = Shader.PropertyToID("numPointsPerAxis");
 
 		public void SetSpecificIdsToRender([CanBeNull] ComputeBuffer ids) {
@@ -48,7 +47,6 @@ namespace PrototUnity.VoronoiGenerator.GpuRender {
 			var colorTexture = Utils.CreateRandomColors(0, size.x, size.y, size.z);
 			voronoiMaterial.SetTexture(colorsID, colorTexture);
 			voronoiMaterial.SetVector(numPointsPerAxisID, new Vector3(size.x, size.y, size.z));
-			voronoiMaterial.SetVector(colorSizeID, new Vector4(size.x, size.y, size.z, 0));
 		}
 
 		private void GenerateMesh() {

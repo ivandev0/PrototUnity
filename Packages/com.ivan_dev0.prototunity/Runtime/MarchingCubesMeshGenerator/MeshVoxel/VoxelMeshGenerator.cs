@@ -32,7 +32,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		private static readonly int numPointsPerAxisID = Shader.PropertyToID("numPointsPerAxis");
 		private static readonly int objectToWorldID = Shader.PropertyToID("_ObjectToWorld");
 		private static readonly int colorsID = Shader.PropertyToID("colors");
-		private static readonly int colorSizeID = Shader.PropertyToID("colorSize");
 		private static readonly int heightsID = Shader.PropertyToID("heights");
 
 		protected override void BeforePointGeneration() {
@@ -64,7 +63,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			colorTexture = VoronoiGenerator.Utils.CreateRandomColors(0, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			propertyBlock.SetTexture(colorsID, colorTexture);
 			propertyBlock.SetVector(numPointsPerAxisID, new Vector3(NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis));
-			propertyBlock.SetVector(colorSizeID, new Vector4(colorTexture.width, colorTexture.height, colorTexture.depth, 0));
 
 			var voxelSize = Scale;
 			var range = new Vector2(-voxelSize.x * 2, voxelSize.x * 2);

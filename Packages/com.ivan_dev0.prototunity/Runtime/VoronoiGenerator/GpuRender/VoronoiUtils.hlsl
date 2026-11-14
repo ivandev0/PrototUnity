@@ -13,7 +13,6 @@ StructuredBuffer<Voxel> idsToRender;
 StructuredBuffer<VoronoiCell> cells;
 StructuredBuffer<float3> vertices;
 Texture3D colors;
-float4 colorSize; // TODO replace with numPointsPerAxis
 
 void GetVoxelPosition_float(float3 meshPositionOS, uint instanceID, uint vertexID, out float3 result)
 {
