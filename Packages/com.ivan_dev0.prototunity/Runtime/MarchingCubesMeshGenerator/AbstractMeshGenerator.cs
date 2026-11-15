@@ -1,14 +1,22 @@
-using System;
 using System.Runtime.InteropServices;
 using PrototUnity.PointsGenerators;
 using PrototUnity.Utils;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Experimental.Rendering;
-using UnityEngine.Rendering;
 
 namespace PrototUnity.MarchingCubesMeshGenerator {
 	public abstract class MeshGeneratorBase : MonoBehaviour {
+		[SerializeField] protected MarchingCubeMeshGenerator meshGenerator;
+		[SerializeField] protected AbstractTextureGenerator textureGenerator;
+		
+		[SerializeField] private Vector3 boundSize = Vector3.one;
+		public Vector3 BoundSize => boundSize;
+		protected int NumPointsPerAxis => textureGenerator.NumPointsPerAxis;
+
+		protected Mesh mesh;
+		protected RenderTexture pointsBuffer;
+		
 		public event UnityAction<Mesh> MeshChangedEvent = delegate {};
 		protected void OnMeshChanged(Mesh mesh) => MeshChangedEvent?.Invoke(mesh);
 		
@@ -18,7 +26,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			AfterPointGeneration();
 			
 			BeforeMeshGeneration();
-			GenerateMesh();
+			mesh = meshGenerator.GenerateMesh(pointsBuffer, NumPointsPerAxis, BoundSize);
 			AfterMeshGeneration();
 		}
 		
@@ -27,7 +35,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		protected virtual void AfterPointGeneration() {}
 		
 		protected virtual void BeforeMeshGeneration() {}
-		protected abstract void GenerateMesh();
 		protected virtual void AfterMeshGeneration() {}
 
 		public abstract void Terraform(Vector3 point, float terraformWeight, float terraformRadius);
@@ -38,32 +45,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 	}
 	
 	public abstract class AbstractMeshGenerator : MeshGeneratorBase {
-		[SerializeField] protected AbstractTextureGenerator textureGenerator;
-		
-		[SerializeField] private Vector3 boundSize = Vector3.one;
-		public Vector3 BoundSize => boundSize;
-		
 		[SerializeField] private ComputeShader editShader;
-		[SerializeField] private ComputeShader triangleShader;
-
-		private struct Triangle {
-			private Vector3 vertexC;
-			private Vector3 vertexB;
-			private Vector3 vertexA;
-
-			public Vector3 this[int i]
-			{
-				get
-				{
-					return i switch {
-						0 => vertexA,
-						1 => vertexB,
-						2 => vertexC,
-						_ => throw new ArgumentOutOfRangeException($"{i}")
-					};
-				}
-			}
-		};
 		
 		public struct Modification {
 			public readonly Vector3 position;
@@ -71,16 +53,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			public readonly float after;
 		}
 		
-		protected RenderTexture pointsBuffer;
 		// Answers "was the point dug or not": 1 - the point was solid and became empty because of terraforming, 0 - otherwise
 		protected RenderTexture dugBuffer;
-		private ComputeBuffer trianglesBuffer;
-		private ComputeBuffer triCountBuffer;
 		protected ComputeBuffer modifiedCellsBuffer;
-
-		protected Mesh mesh;
-		
-		protected int NumPointsPerAxis => textureGenerator.NumPointsPerAxis;
 		
 		protected static readonly int pointsID = Shader.PropertyToID("points");
 		protected static readonly int dugAreaID = Shader.PropertyToID("dugArea");
@@ -90,8 +65,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private static readonly int brushRadiusID = Shader.PropertyToID("brushRadius");
 		private static readonly int deltaTimeID = Shader.PropertyToID("deltaTime");
 		private static readonly int weightID = Shader.PropertyToID("weight");
-		private static readonly int trianglesID = Shader.PropertyToID("triangles");
-		private static readonly int numPointsPerAxisID = Shader.PropertyToID("numPointsPerAxis");
 		
 		protected virtual void Awake() {
 			Generate();
@@ -108,7 +81,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		private void InitTextures() {
-			triangleShader.SetTexture(0, pointsID, pointsBuffer);
 			editShader.SetTexture(0, pointsID, pointsBuffer);
 			editShader.SetTexture(0, dugAreaID, dugBuffer);
 		}
@@ -116,58 +88,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private void CreateBuffers() {
 			var numberOfCubesPerAxis = NumPointsPerAxis - 1;
 			var numVoxels = numberOfCubesPerAxis * numberOfCubesPerAxis * numberOfCubesPerAxis;
-			var maxTriangleCount = numVoxels * 5;
-
-			trianglesBuffer = new ComputeBuffer(maxTriangleCount, Marshal.SizeOf(typeof(Triangle)), ComputeBufferType.Append);
-			triCountBuffer = new ComputeBuffer(1, sizeof(int), ComputeBufferType.Raw);
 
 			modifiedCellsBuffer = new ComputeBuffer(numVoxels, Marshal.SizeOf<Modification>(), ComputeBufferType.Append);
 			editShader.SetBuffer(0, modifiedCellsID, modifiedCellsBuffer);
-		}
-
-		protected sealed override void GenerateMesh() {
-			GenerateTriangles();
-			GenerateMarchingMesh();
-		}
-		
-		private void GenerateTriangles() {
-			var numberOfCubesPerAxis = NumPointsPerAxis - 1;
-
-			trianglesBuffer.SetCounterValue(0);
-			triangleShader.SetBuffer(0, trianglesID, trianglesBuffer);
-			triangleShader.SetInts(numPointsPerAxisID, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
-
-			ComputeHelper.Dispatch(triangleShader, numberOfCubesPerAxis, numberOfCubesPerAxis, numberOfCubesPerAxis);
-		}
-
-		private void GenerateMarchingMesh() {
-			// Get number of triangles in the triangle buffer
-			ComputeBuffer.CopyCount(trianglesBuffer, triCountBuffer, 0);
-			int[] triCountArray = { 0 };
-			triCountBuffer.GetData(triCountArray);
-			var numTris = triCountArray[0];
-
-			// Get triangle data from shader
-			var tris = new Triangle[numTris];
-			trianglesBuffer.GetData(tris, 0, 0, numTris);
-
-			mesh = new Mesh {
-				indexFormat = IndexFormat.UInt32
-			};
-			var vertices = new Vector3[numTris * 3];
-			var meshTriangles = new int[numTris * 3];
-
-			for (var i = 0; i < numTris; i++) {
-				for (var j = 0; j < 3; j++) {
-					meshTriangles[i * 3 + j] = i * 3 + j;
-					vertices[i * 3 + j] = Vector3.Scale(tris[i][j] / NumPointsPerAxis, BoundSize);
-				}
-			}
-
-			mesh.vertices = vertices;
-			mesh.triangles = meshTriangles;
-
-			mesh.RecalculateNormals();
 		}
 
 		public abstract void Render();
@@ -189,7 +112,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			ComputeHelper.Dispatch(editShader, textureSize, textureSize, textureSize);
 		
 			BeforeMeshGeneration();
-			GenerateMesh();
+			mesh = meshGenerator.GenerateMesh(pointsBuffer, NumPointsPerAxis, BoundSize);
 			AfterMeshGeneration();
 		}
 
@@ -227,15 +150,13 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			AfterPointGeneration();
 			
 			BeforeMeshGeneration();
-			GenerateMesh();
+			mesh = meshGenerator.GenerateMesh(pointsBuffer, NumPointsPerAxis, BoundSize);
 			AfterMeshGeneration();
 		}
 
 		protected virtual void ReleaseBuffers() {
 			pointsBuffer.Release();
 			dugBuffer.Release();
-			triCountBuffer.Release();
-			trianglesBuffer.Release();
 			modifiedCellsBuffer.Release();
 		}
 		

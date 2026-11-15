@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 411319908}
   - component: {fileID: 411319911}
   - component: {fileID: 411319913}
+  - component: {fileID: 411319914}
   - component: {fileID: 411319907}
   - component: {fileID: 411319909}
   - component: {fileID: 411319910}
@@ -153,13 +154,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2115a38a2c8e4b368993ae25b8f23413, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SebLague.MarchingCubes.GenerateMesh
+  meshGenerator: {fileID: 411319914}
   textureGenerator: {fileID: 411319911}
-  triangleShader: {fileID: 7200000, guid: aea4dc0a28cfd453faa9de6188f01665, type: 3}
+  boundSize: {x: 5, y: 5, z: 5}
   editShader: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
   voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
-  boundSize: {x: 5, y: 5, z: 5}
   voxelMaterial: {fileID: 2100000, guid: df22267024574420d94cf12fe97679e6, type: 2}
   voxelMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  differentHeight: 0
 --- !u!4 &411319908
 Transform:
   m_ObjectHideFlags: 0
@@ -284,6 +286,19 @@ MonoBehaviour:
   numPointsPerAxis: 100
   computeShader: {fileID: 7200000, guid: f2d895955f0a493ebea624070f8b573b, type: 3}
   size: 30
+--- !u!114 &411319914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411319906}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b92f6c5ec0444e5ac0a5ccc7b48dff5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MarchingCubeMeshGenerator
+  triangleShader: {fileID: 7200000, guid: aea4dc0a28cfd453faa9de6188f01665, type: 3}
 --- !u!1 &521592458
 GameObject:
   m_ObjectHideFlags: 0
