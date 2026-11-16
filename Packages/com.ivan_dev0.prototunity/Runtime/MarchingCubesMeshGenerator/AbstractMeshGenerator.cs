@@ -17,9 +17,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		protected Mesh mesh;
 		protected RenderTexture pointsBuffer;
 		
-		public event UnityAction<Mesh> MeshChangedEvent = delegate {};
-		protected void OnMeshChanged(Mesh mesh) => MeshChangedEvent?.Invoke(mesh);
-		
 		public void Generate() {
 			BeforePointGeneration();
 			GeneratePoints();

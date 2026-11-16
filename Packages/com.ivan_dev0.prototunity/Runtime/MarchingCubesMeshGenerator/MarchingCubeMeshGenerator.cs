@@ -2,11 +2,14 @@ using System;
 using System.Runtime.InteropServices;
 using PrototUnity.Utils;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Rendering;
 
 namespace PrototUnity.MarchingCubesMeshGenerator {
 	public class MarchingCubeMeshGenerator : MonoBehaviour {
 		[SerializeField] private ComputeShader triangleShader;
+		
+		public event UnityAction<Mesh> MeshChangedEvent = delegate {};
 		
 		private ComputeBuffer trianglesBuffer;
 		private ComputeBuffer triCountBuffer;
@@ -41,7 +44,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		public Mesh GenerateMesh(RenderTexture pointsBuffer, int NumPointsPerAxis, Vector3 BoundSize) {
 			InitTextures(pointsBuffer, NumPointsPerAxis);
 			GenerateTriangles(NumPointsPerAxis);
-			return GenerateMarchingMesh(NumPointsPerAxis, BoundSize);
+			var newMesh = GenerateMarchingMesh(NumPointsPerAxis, BoundSize);
+			MeshChangedEvent.Invoke(newMesh);
+			return newMesh;
 		}
 
 		private void InitTextures(RenderTexture pointsBuffer, int NumPointsPerAxis) {
