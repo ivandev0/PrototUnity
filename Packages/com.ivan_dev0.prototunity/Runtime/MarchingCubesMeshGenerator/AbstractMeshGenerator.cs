@@ -7,23 +7,21 @@ using UnityEngine.Experimental.Rendering;
 
 namespace PrototUnity.MarchingCubesMeshGenerator {
 	public abstract class MeshGeneratorBase : MonoBehaviour {
+		[SerializeField] protected PointsGenerator pointsGenerator;
 		[SerializeField] protected MarchingCubeMeshGenerator meshGenerator;
-		[SerializeField] protected AbstractTextureGenerator textureGenerator;
 		
-		[SerializeField] private Vector3 boundSize = Vector3.one;
-		public Vector3 BoundSize => boundSize;
-		protected int NumPointsPerAxis => textureGenerator.NumPointsPerAxis;
+		protected Vector3 BoundSize => pointsGenerator.BoundSize;
+		protected int NumPointsPerAxis => pointsGenerator.NumPointsPerAxis;
 
 		protected Mesh mesh;
-		protected RenderTexture pointsBuffer;
-		
+
 		public void Generate() {
 			BeforePointGeneration();
 			GeneratePoints();
 			AfterPointGeneration();
 			
 			BeforeMeshGeneration();
-			mesh = meshGenerator.GenerateMesh(pointsBuffer, NumPointsPerAxis, BoundSize);
+			mesh = meshGenerator.GenerateMesh(pointsGenerator.GetPoints(), pointsGenerator.NumPointsPerAxis, pointsGenerator.BoundSize);
 			AfterMeshGeneration();
 		}
 		
@@ -68,9 +66,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		protected sealed override void GeneratePoints() {
-			pointsBuffer = textureGenerator.GenerateTexture();
+			var points = pointsGenerator.GetPoints();
 			dugBuffer = TextureUtils.CreateClearTexture(
-				pointsBuffer.width, pointsBuffer.height, pointsBuffer.volumeDepth, GraphicsFormat.R8_UInt, "DugTexture3D"
+				points.width, points.height, points.volumeDepth, GraphicsFormat.R8_UInt, "DugTexture3D"
 			);
 			
 			InitTextures();
@@ -78,7 +76,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		private void InitTextures() {
-			editShader.SetTexture(0, pointsID, pointsBuffer);
+			editShader.SetTexture(0, pointsID, pointsGenerator.GetPoints());
 			editShader.SetTexture(0, dugAreaID, dugBuffer);
 		}
 
@@ -109,7 +107,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			ComputeHelper.Dispatch(editShader, textureSize, textureSize, textureSize);
 		
 			BeforeMeshGeneration();
-			mesh = meshGenerator.GenerateMesh(pointsBuffer, NumPointsPerAxis, BoundSize);
+			mesh = meshGenerator.GenerateMesh(pointsGenerator.GetPoints(), NumPointsPerAxis, BoundSize);
 			AfterMeshGeneration();
 		}
 
@@ -134,25 +132,25 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		public override ISaveData Save() {
-			return new SaveData(pointsBuffer, dugBuffer);
+			return new SaveData(pointsGenerator.GetPoints(), dugBuffer);
 		}
 
 		public override void Load(ISaveData data) {
 			var saveData = (SaveData) data;
-			pointsBuffer.Release();
+			// TODO
+			// pointsBuffer.Release();
 			dugBuffer.Release();
-			pointsBuffer = saveData.GetPoints();
+			// pointsBuffer = saveData.GetPoints();
 			dugBuffer = saveData.GetDug();
 			InitTextures();
 			AfterPointGeneration();
 			
 			BeforeMeshGeneration();
-			mesh = meshGenerator.GenerateMesh(pointsBuffer, NumPointsPerAxis, BoundSize);
+			mesh = meshGenerator.GenerateMesh(pointsGenerator.GetPoints(), NumPointsPerAxis, BoundSize);
 			AfterMeshGeneration();
 		}
 
 		protected virtual void ReleaseBuffers() {
-			pointsBuffer.Release();
 			dugBuffer.Release();
 			modifiedCellsBuffer.Release();
 		}

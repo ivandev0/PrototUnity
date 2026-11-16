@@ -77,8 +77,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		}
 
 		private void InitTextures() {
-			voxelShader.SetTexture(0, pointsID, pointsBuffer);
-			propertyBlock.SetTexture(pointsID, pointsBuffer);
+			voxelShader.SetTexture(0, pointsID, pointsGenerator.GetPoints());
+			propertyBlock.SetTexture(pointsID, pointsGenerator.GetPoints());
 			propertyBlock.SetTexture(dugAreaID, dugBuffer);
 		}
 
