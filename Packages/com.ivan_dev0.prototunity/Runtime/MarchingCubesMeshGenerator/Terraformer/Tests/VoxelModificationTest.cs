@@ -17,7 +17,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.Terraformer.Tests {
 			voxelMeshGenerator.VoxelsModifiedEvent -= OnVoxelsModifiedEvent;
 		}
 
-		private void OnVoxelsModifiedEvent(AbstractMeshGenerator.Modification[] modifications) {
+		private void OnVoxelsModifiedEvent(PointsGenerator.Modification[] modifications) {
 			foreach (var modification in modifications) {
 				if (modification is { before: > 0, after: <= 0 }) {
 					var newObject = Instantiate(prefab);

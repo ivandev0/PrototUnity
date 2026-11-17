@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 namespace PrototUnity.MarchingCubesMeshGenerator.Terraformer.Tests {
 	internal class MouseTestTerraformer : MonoBehaviour {
-		[SerializeField] private AbstractMeshGenerator meshGenerator;
+		[SerializeField] private PointsGenerator pointsGenerator;
 		[SerializeField] private LayerMask terrainMask;
 
 		[SerializeField] private float terraformWeight = 1;
@@ -37,9 +37,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator.Terraformer.Tests {
 
 			// Positive density is solid: left button digs (subtracts), right button fills (adds)
 			if (Mouse.current.leftButton.isPressed) {
-				meshGenerator.Terraform(hitPoint, -terraformWeight, terraformRadius);
+				pointsGenerator.Terraform(hitPoint, -terraformWeight, terraformRadius);
 			} else if (Mouse.current.rightButton.isPressed) {
-				meshGenerator.Terraform(hitPoint, terraformWeight, terraformRadius);
+				pointsGenerator.Terraform(hitPoint, terraformWeight, terraformRadius);
 			}
 		}
 

@@ -2,9 +2,9 @@ using UnityEngine;
 
 namespace PrototUnity.MarchingCubesMeshGenerator.Terraformer.Tests {
 	internal class SaveAndLoadTest : MonoBehaviour {
-		[SerializeField] private MeshGeneratorBase meshGenerator;
+		[SerializeField] private PointsGenerator pointsGenerator;
 
-		private MeshGeneratorBase.ISaveData data;
+		private PointsGenerator.ISaveData data;
 
 		private void OnEnable() {
 			data = null;
@@ -12,7 +12,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.Terraformer.Tests {
 
 		[ContextMenu("Save")]
 		private void Save() {
-			data = meshGenerator.Save();
+			data = pointsGenerator.Save();
 		}
 		
 		[ContextMenu("Load")]
@@ -21,7 +21,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.Terraformer.Tests {
 				Debug.Log("No data");
 				return;
 			}
-			meshGenerator.Load(data);
+			pointsGenerator.Load(data);
 		}
 	}
 }

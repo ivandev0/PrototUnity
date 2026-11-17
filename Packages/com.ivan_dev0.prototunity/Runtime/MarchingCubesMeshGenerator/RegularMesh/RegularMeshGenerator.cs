@@ -19,5 +19,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.RegularMesh {
 		public override void Render() {
 			// nothing
 		}
+
+		protected override void ReleaseBuffers() {}
 	}
 }

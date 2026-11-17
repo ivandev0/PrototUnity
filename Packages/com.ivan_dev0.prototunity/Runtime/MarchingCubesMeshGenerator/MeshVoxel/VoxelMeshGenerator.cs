@@ -26,7 +26,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		private MeshCollider meshCollider;
 
 		public Vector3 Scale => BoundSize / NumPointsPerAxis;
-		public event UnityAction<Modification[]> VoxelsModifiedEvent = delegate { }; 
+		public event UnityAction<PointsGenerator.Modification[]> VoxelsModifiedEvent = delegate { }; 
 
 		private static readonly int voxelsID = Shader.PropertyToID("voxels");
 		private static readonly int numPointsPerAxisID = Shader.PropertyToID("numPointsPerAxis");
@@ -77,9 +77,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		}
 
 		private void InitTextures() {
-			voxelShader.SetTexture(0, pointsID, pointsGenerator.GetPoints());
-			propertyBlock.SetTexture(pointsID, pointsGenerator.GetPoints());
-			propertyBlock.SetTexture(dugAreaID, dugBuffer);
+			voxelShader.SetTexture(0, pointsID, pointsGenerator.pointsBuffer);
+			propertyBlock.SetTexture(pointsID, pointsGenerator.pointsBuffer);
+			propertyBlock.SetTexture(dugAreaID, pointsGenerator.dugBuffer);
 		}
 
 		protected override void AfterMeshGeneration() {
@@ -99,13 +99,13 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		}
 
 		private void GenerateModifiedVoxels() {
-			ComputeBuffer.CopyCount(modifiedCellsBuffer, modifiedCellsCountBuffer, 0);
+			ComputeBuffer.CopyCount(pointsGenerator.modifiedCellsBuffer, modifiedCellsCountBuffer, 0);
 			int[] modifiedVoxelCountArray = { 0 };
 			modifiedCellsCountBuffer.GetData(modifiedVoxelCountArray);
 			var voxelsAmount = modifiedVoxelCountArray[0];
 
-			var modifiedData = new Modification[voxelsAmount];
-			modifiedCellsBuffer.GetData(modifiedData);
+			var modifiedData = new PointsGenerator.Modification[voxelsAmount];
+			pointsGenerator.modifiedCellsBuffer.GetData(modifiedData);
 			VoxelsModifiedEvent.Invoke(modifiedData);
 		}
 
@@ -125,7 +125,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		}
 
 		protected override void ReleaseBuffers() {
-			base.ReleaseBuffers();
 			voxelsBuffer?.Release();
 			drawArgsBuffer?.Release();
 		}
