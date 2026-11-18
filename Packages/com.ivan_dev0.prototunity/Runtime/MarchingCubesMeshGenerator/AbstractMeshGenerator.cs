@@ -9,11 +9,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		protected int NumPointsPerAxis => pointsGenerator.NumPointsPerAxis;
 
 		protected Mesh mesh;
-
-		protected void Generate() {
-			BeforePointGeneration();
-			AfterPointGeneration();
-		}
 		
 		protected virtual void BeforePointGeneration() {}
 		protected virtual void AfterPointGeneration() {}
@@ -26,6 +21,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		protected static readonly int dugAreaID = Shader.PropertyToID("dugArea");
 		
 		protected virtual void OnEnable() {
+			BeforePointGeneration();
 			pointsGenerator.PointsGeneratedEvent += OnPointsGenerated;
 			meshGenerator.MeshChangedEvent += OnMeshChanged;
 		}
@@ -37,7 +33,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		private void OnPointsGenerated() {
-			Generate();
+			AfterPointGeneration();
 		}
 
 		private void OnMeshChanged(Mesh newMesh) {
