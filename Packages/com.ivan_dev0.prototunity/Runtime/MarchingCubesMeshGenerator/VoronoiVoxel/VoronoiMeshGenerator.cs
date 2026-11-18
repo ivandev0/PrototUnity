@@ -5,7 +5,6 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
-	[RequireComponent(typeof(MeshCollider))]
 	public class VoronoiMeshGenerator : AbstractMeshGenerator {
 		[SerializeField] private AbstractVoronoiComputeGenerator voronoiGenerator;
 		[SerializeField] private ComputeShader voxelShader;
@@ -23,7 +22,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 		private ComputeBuffer voxelsBuffer;
 		private Texture3D colorTexture;
 
-		private MeshCollider meshCollider;
 		private Mesh voronoiMesh;
 
 		private static readonly int voxelsID = Shader.PropertyToID("voxels");
@@ -41,7 +39,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 		}
 
 		protected override void BeforePointGeneration() {
-			meshCollider = GetComponent<MeshCollider>();
 			voronoiGenerator.Generate();
 			CreateBuffers();
 		}
@@ -81,10 +78,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 
 		private void InitTextures() {
 			voxelShader.SetTexture(0, pointsID, pointsGenerator.pointsBuffer);
-		}
-
-		protected override void OnMeshChanged(Mesh newMesh) {
-			meshCollider.sharedMesh = newMesh;
 		}
 
 		private void GenerateVoxels() {

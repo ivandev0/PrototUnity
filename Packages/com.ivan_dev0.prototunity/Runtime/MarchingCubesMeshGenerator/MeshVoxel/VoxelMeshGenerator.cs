@@ -5,7 +5,6 @@ using UnityEngine.Events;
 using UnityEngine.Rendering;
 
 namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
-	[RequireComponent(typeof(MeshCollider))]
 	public class VoxelMeshGenerator : AbstractMeshGenerator {
 		[SerializeField] private ComputeShader voxelShader;
 		[SerializeField] private Material voxelMaterial;
@@ -23,8 +22,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		private GraphicsBuffer drawArgsBuffer;
 		private MaterialPropertyBlock propertyBlock;
 
-		private MeshCollider meshCollider;
-
 		public Vector3 Scale => BoundSize / NumPointsPerAxis;
 		public event UnityAction<PointsGenerator.Modification[]> VoxelsModifiedEvent = delegate { }; 
 
@@ -35,7 +32,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		private static readonly int heightsID = Shader.PropertyToID("heights");
 
 		protected override void BeforePointGeneration() {
-			meshCollider = GetComponent<MeshCollider>();
 			CreateBuffers();
 		}
 
@@ -82,10 +78,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			voxelShader.SetTexture(0, pointsID, pointsGenerator.pointsBuffer);
 			propertyBlock.SetTexture(pointsID, pointsGenerator.pointsBuffer);
 			propertyBlock.SetTexture(dugAreaID, pointsGenerator.dugBuffer);
-		}
-
-		protected override void OnMeshChanged(Mesh newMesh) {
-			meshCollider.sharedMesh = newMesh;
 		}
 
 		private void GenerateVoxels() {

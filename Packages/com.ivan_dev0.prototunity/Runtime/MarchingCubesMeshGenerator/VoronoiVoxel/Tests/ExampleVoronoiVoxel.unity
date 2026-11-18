@@ -352,6 +352,7 @@ GameObject:
   - component: {fileID: 1642334229}
   - component: {fileID: 1642334232}
   - component: {fileID: 1642334231}
+  - component: {fileID: 1642334233}
   - component: {fileID: 1642334227}
   - component: {fileID: 1642334230}
   - component: {fileID: 1642334226}
@@ -504,6 +505,19 @@ MonoBehaviour:
   textureGenerator: {fileID: 1642334228}
   boundSize: {x: 5, y: 5, z: 5}
   editShader: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
+--- !u!114 &1642334233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1642334223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5cb3829305541dda3ed097287f6bcf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MarchingCubeMeshGeneratorColliderApply
+  meshGenerator: {fileID: 1642334231}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

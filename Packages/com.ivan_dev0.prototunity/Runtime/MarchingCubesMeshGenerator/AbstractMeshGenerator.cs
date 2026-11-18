@@ -3,15 +3,12 @@ using UnityEngine;
 namespace PrototUnity.MarchingCubesMeshGenerator {
 	public abstract class MeshGeneratorBase : MonoBehaviour {
 		[SerializeField] protected PointsGenerator pointsGenerator;
-		[SerializeField] protected MarchingCubeMeshGenerator meshGenerator;
 		
 		protected Vector3 BoundSize => pointsGenerator.BoundSize;
 		protected int NumPointsPerAxis => pointsGenerator.NumPointsPerAxis;
 		
 		protected virtual void BeforePointGeneration() {}
 		protected virtual void AfterPointGeneration() {}
-		
-		protected abstract void OnMeshChanged(Mesh newMesh);
 	}
 	
 	public abstract class AbstractMeshGenerator : MeshGeneratorBase {
@@ -21,12 +18,10 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private void OnEnable() {
 			BeforePointGeneration();
 			pointsGenerator.PointsGeneratedEvent += OnPointsGenerated;
-			meshGenerator.MeshChangedEvent += OnMeshChanged;
 		}
 
 		private void OnDisable() {
 			pointsGenerator.PointsGeneratedEvent -= OnPointsGenerated;
-			meshGenerator.MeshChangedEvent -= OnMeshChanged;
 			ReleaseBuffers();
 		}
 

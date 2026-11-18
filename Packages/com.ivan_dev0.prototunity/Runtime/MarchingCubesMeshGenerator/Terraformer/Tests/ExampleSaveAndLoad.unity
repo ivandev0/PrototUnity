@@ -445,6 +445,7 @@ GameObject:
   - component: {fileID: 1655344323}
   - component: {fileID: 1655344329}
   - component: {fileID: 1655344328}
+  - component: {fileID: 1655344331}
   - component: {fileID: 1655344322}
   - component: {fileID: 1655344330}
   - component: {fileID: 1655344325}
@@ -484,7 +485,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9ad2c2296f04c86aa181dcb860d24e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.RegularMesh.RegularMeshGenerator
-  pointsGenerator: {fileID: 1655344329}
   meshGenerator: {fileID: 1655344328}
 --- !u!114 &1655344323
 MonoBehaviour:
@@ -622,6 +622,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.GeneratorTest
   pointsGenerator: {fileID: 1655344329}
+--- !u!114 &1655344331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1655344320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5cb3829305541dda3ed097287f6bcf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MarchingCubeMeshGeneratorColliderApply
+  meshGenerator: {fileID: 1655344328}
 --- !u!1 &1683714606
 GameObject:
   m_ObjectHideFlags: 0
@@ -798,6 +811,7 @@ GameObject:
   - component: {fileID: 2120854189}
   - component: {fileID: 2120854194}
   - component: {fileID: 2120854193}
+  - component: {fileID: 2120854196}
   - component: {fileID: 2120854188}
   - component: {fileID: 2120854195}
   - component: {fileID: 2120854185}
@@ -935,6 +949,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.GeneratorTest
   pointsGenerator: {fileID: 2120854194}
+--- !u!114 &2120854196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120854184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5cb3829305541dda3ed097287f6bcf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MarchingCubeMeshGeneratorColliderApply
+  meshGenerator: {fileID: 2120854193}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
