@@ -1,19 +1,17 @@
 using UnityEngine;
 
 namespace PrototUnity.MarchingCubesMeshGenerator {
-	public abstract class MeshGeneratorBase : MonoBehaviour {
+	public abstract class AbstractMeshGenerator : MonoBehaviour {
 		[SerializeField] protected PointsGenerator pointsGenerator;
 		
 		protected Vector3 BoundSize => pointsGenerator.BoundSize;
 		protected int NumPointsPerAxis => pointsGenerator.NumPointsPerAxis;
 		
-		protected virtual void BeforePointGeneration() {}
-		protected virtual void AfterPointGeneration() {}
-	}
-	
-	public abstract class AbstractMeshGenerator : MeshGeneratorBase {
 		protected static readonly int pointsID = Shader.PropertyToID("points");
 		protected static readonly int dugAreaID = Shader.PropertyToID("dugArea");
+		
+		protected virtual void BeforePointGeneration() {}
+		protected virtual void AfterPointGeneration() {}
 		
 		private void OnEnable() {
 			BeforePointGeneration();
@@ -36,7 +34,5 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 				ReleaseBuffers();
 			}
 		}
-
-		
 	}
 }
