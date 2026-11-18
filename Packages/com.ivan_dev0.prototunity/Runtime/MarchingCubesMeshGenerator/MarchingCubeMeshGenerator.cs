@@ -15,6 +15,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private ComputeBuffer trianglesBuffer;
 		private ComputeBuffer triCountBuffer;
 		
+		private Vector3 BoundSize => pointsGenerator.BoundSize;
+		private int NumPointsPerAxis => pointsGenerator.NumPointsPerAxis;
+		
 		private static readonly int pointsID = Shader.PropertyToID("points");
 		private static readonly int trianglesID = Shader.PropertyToID("triangles");
 		private static readonly int numPointsPerAxisID = Shader.PropertyToID("numPointsPerAxis");
@@ -48,17 +51,17 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		private void OnPointsGenerated() {
-			GenerateMesh(pointsGenerator.pointsBuffer, pointsGenerator.NumPointsPerAxis, pointsGenerator.BoundSize);
+			GenerateMesh(pointsGenerator.pointsBuffer);
 		}
 
-		private void GenerateMesh(RenderTexture pointsBuffer, int NumPointsPerAxis, Vector3 BoundSize) {
-			InitTextures(pointsBuffer, NumPointsPerAxis);
-			GenerateTriangles(NumPointsPerAxis);
-			var newMesh = GenerateMarchingMesh(NumPointsPerAxis, BoundSize);
+		private void GenerateMesh(RenderTexture pointsBuffer) {
+			InitTextures(pointsBuffer);
+			GenerateTriangles();
+			var newMesh = GenerateMarchingMesh();
 			MeshChangedEvent.Invoke(newMesh);
 		}
 
-		private void InitTextures(RenderTexture pointsBuffer, int NumPointsPerAxis) {
+		private void InitTextures(RenderTexture pointsBuffer) {
 			triangleShader.SetInts(numPointsPerAxisID, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			triangleShader.SetTexture(0, pointsID, pointsBuffer);
 			
@@ -71,13 +74,13 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			triCountBuffer = new ComputeBuffer(1, sizeof(int), ComputeBufferType.Raw);
 		}
 		
-		private void GenerateTriangles(int NumPointsPerAxis) {
+		private void GenerateTriangles() {
 			var numberOfCubesPerAxis = NumPointsPerAxis - 1;
 			trianglesBuffer.SetCounterValue(0);
 			ComputeHelper.Dispatch(triangleShader, numberOfCubesPerAxis, numberOfCubesPerAxis, numberOfCubesPerAxis);
 		}
 
-		private Mesh GenerateMarchingMesh(int NumPointsPerAxis, Vector3 BoundSize) {
+		private Mesh GenerateMarchingMesh() {
 			// Get number of triangles in the triangle buffer
 			ComputeBuffer.CopyCount(trianglesBuffer, triCountBuffer, 0);
 			int[] triCountArray = { 0 };
