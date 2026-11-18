@@ -1,11 +1,12 @@
+using PrototUnity.Utils;
 using UnityEngine;
 
 namespace PrototUnity.MarchingCubesMeshGenerator {
 	public class GeneratorTest : MonoBehaviour {
-		[SerializeField] private MeshGeneratorBase generator;
+		[SerializeField] protected PointsGenerator pointsGenerator;
 		
 		private void Awake() {
-			generator.Generate();
+			StartCoroutine(CoroutineUtils.DelayForFrames(1, () => pointsGenerator.Generate()));
 		}
 	}
 }

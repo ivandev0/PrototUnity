@@ -79,7 +79,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 		}
 
 		private void InitTextures() {
-			voxelShader.SetTexture(0, pointsID, pointsGenerator.GetPoints());
+			voxelShader.SetTexture(0, pointsID, pointsGenerator.pointsBuffer);
 		}
 
 		protected override void AfterMeshGeneration() {
@@ -101,6 +101,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 		}
 
 		public override void Render() {
+			if (voxelsBuffer == null) return;
 			ComputeBuffer.CopyCount(voxelsBuffer, voxelCountBuffer, 0);
 			int[] voxelCountArray = { 0 };
 			voxelCountBuffer.GetData(voxelCountArray);

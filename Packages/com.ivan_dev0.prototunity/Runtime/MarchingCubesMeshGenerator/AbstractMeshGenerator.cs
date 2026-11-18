@@ -10,21 +10,17 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 
 		protected Mesh mesh;
 
-		public void Generate() {
+		protected void Generate() {
 			BeforePointGeneration();
-			GeneratePoints();
 			AfterPointGeneration();
 			
-			BeforeMeshGeneration();
-			mesh = meshGenerator.GenerateMesh(pointsGenerator.GetPoints(), pointsGenerator.NumPointsPerAxis, pointsGenerator.BoundSize);
+			mesh = meshGenerator.GenerateMesh(pointsGenerator.pointsBuffer, pointsGenerator.NumPointsPerAxis, pointsGenerator.BoundSize);
 			AfterMeshGeneration();
 		}
 		
 		protected virtual void BeforePointGeneration() {}
-		protected abstract void GeneratePoints();
 		protected virtual void AfterPointGeneration() {}
 		
-		protected virtual void BeforeMeshGeneration() {}
 		protected virtual void AfterMeshGeneration() {}
 	}
 	
@@ -43,10 +39,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 
 		private void OnPointsGenerated() {
 			Generate();
-		}
-
-		protected sealed override void GeneratePoints() {
-			pointsGenerator.GetPoints();
 		}
 
 		public abstract void Render();

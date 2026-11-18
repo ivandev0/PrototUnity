@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.InteropServices;
 using PrototUnity.PointsGenerators;
 using PrototUnity.Utils;
@@ -23,10 +24,10 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			public readonly float after;
 		}
 		
-		public RenderTexture pointsBuffer;
+		[NonSerialized] public RenderTexture pointsBuffer;
 		// Answers "was the point dug or not": 1 - the point was solid and became empty because of terraforming, 0 - otherwise
-		public RenderTexture dugBuffer;
-		public ComputeBuffer modifiedCellsBuffer;
+		[NonSerialized] public RenderTexture dugBuffer;
+		[NonSerialized] public ComputeBuffer modifiedCellsBuffer;
 		
 		private static readonly int pointsID = Shader.PropertyToID("points");
 		private static readonly int dugAreaID = Shader.PropertyToID("dugArea");
@@ -36,21 +37,12 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private static readonly int brushRadiusID = Shader.PropertyToID("brushRadius");
 		private static readonly int deltaTimeID = Shader.PropertyToID("deltaTime");
 		private static readonly int weightID = Shader.PropertyToID("weight");
-		
-		private void OnEnable() {
-			Generate();
-		}
 
 		private void OnDisable() {
 			ReleaseBuffers();
 		}
 
-		public RenderTexture GetPoints() {
-			if (pointsBuffer == null) Generate();
-			return pointsBuffer;
-		}
-
-		private void Generate() {
+		public void Generate() {
 			pointsBuffer = textureGenerator.GenerateTexture();
 			dugBuffer = TextureUtils.CreateClearTexture(
 				pointsBuffer.width, pointsBuffer.height, pointsBuffer.volumeDepth, GraphicsFormat.R8_UInt, "DugTexture3D"

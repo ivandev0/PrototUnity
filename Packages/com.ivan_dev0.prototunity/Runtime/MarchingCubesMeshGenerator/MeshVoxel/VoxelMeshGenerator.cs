@@ -114,6 +114,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		}
 
 		public override void Render() {
+			if (propertyBlock == null) return;
 			propertyBlock.SetMatrix(objectToWorldID, Matrix4x4.TRS(transform.position, Quaternion.identity, Scale));
 			var rp = new RenderParams(voxelMaterial) {
 				worldBounds = new Bounds(Vector3.zero, BoundSize * 1.1f),

@@ -368,7 +368,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d5fa380b1914721a65e558a531bb209, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SebLague.MarchingCubes.Terraformer
-  meshGenerator: {fileID: 2120854188}
+  pointsGenerator: {fileID: 2120854194}
   terrainMask:
     serializedVersion: 2
     m_Bits: 1
@@ -414,9 +414,10 @@ GameObject:
   - component: {fileID: 2120854191}
   - component: {fileID: 2120854190}
   - component: {fileID: 2120854189}
+  - component: {fileID: 2120854194}
   - component: {fileID: 2120854193}
   - component: {fileID: 2120854188}
-  - component: {fileID: 2120854192}
+  - component: {fileID: 2120854195}
   - component: {fileID: 2120854185}
   m_Layer: 0
   m_Name: VoxelGenerateMeshTest
@@ -459,10 +460,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2115a38a2c8e4b368993ae25b8f23413, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SebLague.MarchingCubes.GenerateMesh
+  pointsGenerator: {fileID: 2120854194}
   meshGenerator: {fileID: 2120854193}
-  textureGenerator: {fileID: 2120854190}
-  boundSize: {x: 10, y: 10, z: 10}
-  editShader: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
   voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
   voxelMaterial: {fileID: 2100000, guid: c5d98cb266a3242bcb2383d499e65a4b, type: 2}
   voxelMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
@@ -512,19 +511,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2120854192
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2120854184}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6552814d0cac41d3a31e8349c51d0cbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.GeneratorTest
-  generator: {fileID: 2120854188}
 --- !u!114 &2120854193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -538,6 +524,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MarchingCubeMeshGenerator
   triangleShader: {fileID: 7200000, guid: aea4dc0a28cfd453faa9de6188f01665, type: 3}
+--- !u!114 &2120854194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120854184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76fe1854949e4806930dd4037ebd6903, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.PointsGenerator
+  textureGenerator: {fileID: 2120854190}
+  boundSize: {x: 5, y: 5, z: 5}
+  editShader: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
+--- !u!114 &2120854195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120854184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6552814d0cac41d3a31e8349c51d0cbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.GeneratorTest
+  pointsGenerator: {fileID: 2120854194}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
