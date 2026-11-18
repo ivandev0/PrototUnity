@@ -28,6 +28,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		// Answers "was the point dug or not": 1 - the point was solid and became empty because of terraforming, 0 - otherwise
 		[NonSerialized] public RenderTexture dugBuffer;
 		[NonSerialized] public ComputeBuffer modifiedCellsBuffer;
+
+		private bool wasInitialized;
 		
 		private static readonly int pointsID = Shader.PropertyToID("points");
 		private static readonly int dugAreaID = Shader.PropertyToID("dugArea");
@@ -43,6 +45,12 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		public void Generate() {
+			if (wasInitialized) {
+				Debug.LogError($"{this.name} was already initialized!");
+				return;
+			}
+
+			wasInitialized = true;
 			pointsBuffer = textureGenerator.GenerateTexture();
 			dugBuffer = TextureUtils.CreateClearTexture(
 				pointsBuffer.width, pointsBuffer.height, pointsBuffer.volumeDepth, GraphicsFormat.R8_UInt, "DugTexture3D"
