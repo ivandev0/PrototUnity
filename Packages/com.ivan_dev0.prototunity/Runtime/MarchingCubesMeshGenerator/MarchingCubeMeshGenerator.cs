@@ -42,6 +42,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		private void OnEnable() {
+			InitBuffer();
 			pointsGenerator.PointsGeneratedEvent += OnPointsGenerated;
 		}
 
@@ -54,6 +55,14 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			GenerateMesh(pointsGenerator.pointsBuffer);
 		}
 
+		private void InitBuffer() {
+			var numberOfCubesPerAxis = NumPointsPerAxis - 1;
+			var numVoxels = numberOfCubesPerAxis * numberOfCubesPerAxis * numberOfCubesPerAxis;
+			var maxTriangleCount = numVoxels * 5;
+			trianglesBuffer = new ComputeBuffer(maxTriangleCount, Marshal.SizeOf(typeof(Triangle)), ComputeBufferType.Append);
+			triangleShader.SetBuffer(0, trianglesID, trianglesBuffer);
+		}
+
 		private void GenerateMesh(RenderTexture pointsBuffer) {
 			InitTextures(pointsBuffer);
 			GenerateTriangles();
@@ -64,13 +73,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private void InitTextures(RenderTexture pointsBuffer) {
 			triangleShader.SetInts(numPointsPerAxisID, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			triangleShader.SetTexture(0, pointsID, pointsBuffer);
-			
-			var numberOfCubesPerAxis = NumPointsPerAxis - 1;
-			var numVoxels = numberOfCubesPerAxis * numberOfCubesPerAxis * numberOfCubesPerAxis;
-			var maxTriangleCount = numVoxels * 5;
-			trianglesBuffer = new ComputeBuffer(maxTriangleCount, Marshal.SizeOf(typeof(Triangle)), ComputeBufferType.Append);
-			triangleShader.SetBuffer(0, trianglesID, trianglesBuffer);
-			
 			triCountBuffer = new ComputeBuffer(1, sizeof(int), ComputeBufferType.Raw);
 		}
 		
