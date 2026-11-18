@@ -112,7 +112,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			Render();
 		}
 
-		public override void Render() {
+		private void Render() {
 			if (propertyBlock == null) return;
 			propertyBlock.SetMatrix(objectToWorldID, Matrix4x4.TRS(transform.position, Quaternion.identity, Scale));
 			var rp = new RenderParams(voxelMaterial) {

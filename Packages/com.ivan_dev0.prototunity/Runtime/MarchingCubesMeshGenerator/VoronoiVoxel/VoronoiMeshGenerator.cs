@@ -99,7 +99,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 			Render();
 		}
 
-		public override void Render() {
+		private void Render() {
 			if (voxelsBuffer == null) return;
 			ComputeBuffer.CopyCount(voxelsBuffer, voxelCountBuffer, 0);
 			int[] voxelCountArray = { 0 };
