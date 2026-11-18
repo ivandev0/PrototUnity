@@ -76,6 +76,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 
 		protected override void AfterPointGeneration() {
 			InitTextures();
+			GenerateVoxels();
 		}
 
 		private void InitTextures() {
@@ -83,9 +84,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 		}
 
 		protected override void AfterMeshGeneration() {
-			meshCollider.sharedMesh = mesh; 
-			
-			GenerateVoxels();
+			meshCollider.sharedMesh = mesh;
 		}
 
 		private void GenerateVoxels() {

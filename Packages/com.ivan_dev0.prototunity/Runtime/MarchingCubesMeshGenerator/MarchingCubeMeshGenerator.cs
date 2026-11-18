@@ -7,6 +7,7 @@ using UnityEngine.Rendering;
 
 namespace PrototUnity.MarchingCubesMeshGenerator {
 	public class MarchingCubeMeshGenerator : MonoBehaviour {
+		[SerializeField] private PointsGenerator pointsGenerator;
 		[SerializeField] private ComputeShader triangleShader;
 		
 		public event UnityAction<Mesh> MeshChangedEvent = delegate {};
@@ -35,18 +36,26 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 					};
 				}
 			}
-		};
+		}
+
+		private void OnEnable() {
+			pointsGenerator.PointsGeneratedEvent += OnPointsGenerated;
+		}
 
 		private void OnDisable() {
+			pointsGenerator.PointsGeneratedEvent -= OnPointsGenerated;
 			ReleaseBuffers();
 		}
 
-		public Mesh GenerateMesh(RenderTexture pointsBuffer, int NumPointsPerAxis, Vector3 BoundSize) {
+		private void OnPointsGenerated() {
+			GenerateMesh(pointsGenerator.pointsBuffer, pointsGenerator.NumPointsPerAxis, pointsGenerator.BoundSize);
+		}
+
+		private void GenerateMesh(RenderTexture pointsBuffer, int NumPointsPerAxis, Vector3 BoundSize) {
 			InitTextures(pointsBuffer, NumPointsPerAxis);
 			GenerateTriangles(NumPointsPerAxis);
 			var newMesh = GenerateMarchingMesh(NumPointsPerAxis, BoundSize);
 			MeshChangedEvent.Invoke(newMesh);
-			return newMesh;
 		}
 
 		private void InitTextures(RenderTexture pointsBuffer, int NumPointsPerAxis) {

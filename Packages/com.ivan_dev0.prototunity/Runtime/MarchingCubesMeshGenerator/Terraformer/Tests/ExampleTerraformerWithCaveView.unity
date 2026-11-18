@@ -708,6 +708,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b92f6c5ec0444e5ac0a5ccc7b48dff5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MarchingCubeMeshGenerator
+  pointsGenerator: {fileID: 2120854194}
   triangleShader: {fileID: 7200000, guid: aea4dc0a28cfd453faa9de6188f01665, type: 3}
 --- !u!114 &2120854194
 MonoBehaviour:

@@ -350,8 +350,8 @@ GameObject:
   - component: {fileID: 1642334224}
   - component: {fileID: 1642334228}
   - component: {fileID: 1642334229}
-  - component: {fileID: 1642334231}
   - component: {fileID: 1642334232}
+  - component: {fileID: 1642334231}
   - component: {fileID: 1642334227}
   - component: {fileID: 1642334230}
   - component: {fileID: 1642334226}
@@ -487,6 +487,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b92f6c5ec0444e5ac0a5ccc7b48dff5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MarchingCubeMeshGenerator
+  pointsGenerator: {fileID: 1642334232}
   triangleShader: {fileID: 7200000, guid: aea4dc0a28cfd453faa9de6188f01665, type: 3}
 --- !u!114 &1642334232
 MonoBehaviour:

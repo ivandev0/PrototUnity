@@ -74,6 +74,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 
 		protected override void AfterPointGeneration() {
 			InitTextures();
+			GenerateVoxels();
+			GenerateModifiedVoxels();
 		}
 
 		private void InitTextures() {
@@ -84,9 +86,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 
 		protected override void AfterMeshGeneration() {
 			meshCollider.sharedMesh = mesh; 
-			
-			GenerateVoxels();
-			GenerateModifiedVoxels();
 		}
 
 		private void GenerateVoxels() {
