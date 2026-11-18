@@ -83,8 +83,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 			voxelShader.SetTexture(0, pointsID, pointsGenerator.pointsBuffer);
 		}
 
-		protected override void AfterMeshGeneration() {
-			meshCollider.sharedMesh = mesh;
+		protected override void OnMeshChanged(Mesh newMesh) {
+			meshCollider.sharedMesh = newMesh;
 		}
 
 		private void GenerateVoxels() {

@@ -84,8 +84,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			propertyBlock.SetTexture(dugAreaID, pointsGenerator.dugBuffer);
 		}
 
-		protected override void AfterMeshGeneration() {
-			meshCollider.sharedMesh = mesh; 
+		protected override void OnMeshChanged(Mesh newMesh) {
+			meshCollider.sharedMesh = newMesh;
 		}
 
 		private void GenerateVoxels() {

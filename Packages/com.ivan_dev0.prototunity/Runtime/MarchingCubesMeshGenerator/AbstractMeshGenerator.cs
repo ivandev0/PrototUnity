@@ -7,13 +7,11 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		
 		protected Vector3 BoundSize => pointsGenerator.BoundSize;
 		protected int NumPointsPerAxis => pointsGenerator.NumPointsPerAxis;
-
-		protected Mesh mesh;
 		
 		protected virtual void BeforePointGeneration() {}
 		protected virtual void AfterPointGeneration() {}
 		
-		protected virtual void AfterMeshGeneration() {}
+		protected abstract void OnMeshChanged(Mesh newMesh);
 	}
 	
 	public abstract class AbstractMeshGenerator : MeshGeneratorBase {
@@ -34,11 +32,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 
 		private void OnPointsGenerated() {
 			AfterPointGeneration();
-		}
-
-		private void OnMeshChanged(Mesh newMesh) {
-			mesh = newMesh;
-			AfterMeshGeneration();
 		}
 
 		protected abstract void ReleaseBuffers();
