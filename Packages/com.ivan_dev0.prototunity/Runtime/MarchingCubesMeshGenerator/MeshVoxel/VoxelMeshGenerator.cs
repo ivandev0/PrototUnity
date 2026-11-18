@@ -36,10 +36,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		}
 
 		private void CreateBuffers() {
-			var numberOfCubesPerAxis = NumPointsPerAxis - 1;
-			var numVoxels = numberOfCubesPerAxis * numberOfCubesPerAxis * numberOfCubesPerAxis;
-
-			voxelsBuffer = new ComputeBuffer(numVoxels, Marshal.SizeOf(typeof(Voxel)), ComputeBufferType.Append);
 			modifiedCellsCountBuffer = new ComputeBuffer(1, sizeof(int), ComputeBufferType.Raw);
 			drawArgsBuffer = new GraphicsBuffer(GraphicsBuffer.Target.IndirectArguments, 1, GraphicsBuffer.IndirectDrawIndexedArgs.size);
 			drawArgsBuffer.SetData(new[] {
@@ -55,6 +51,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			// Otherwise, saving assets during play mode re-serializes the material and resets values.
 			propertyBlock = new MaterialPropertyBlock();
 
+			var numVoxels = NumPointsPerAxis * NumPointsPerAxis * NumPointsPerAxis;
+			voxelsBuffer = new ComputeBuffer(numVoxels, Marshal.SizeOf(typeof(Voxel)), ComputeBufferType.Append);
 			propertyBlock.SetBuffer(voxelsID, voxelsBuffer);
 			colorTexture = VoronoiGenerator.Utils.CreateRandomColors(0, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			propertyBlock.SetTexture(colorsID, colorTexture);
