@@ -23,6 +23,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private static readonly int trianglesID = Shader.PropertyToID("triangles");
 		private static readonly int numPointsPerAxisID = Shader.PropertyToID("numPointsPerAxis");
 		
+		private const bool useAsync = true;
+		
 		private struct Triangle {
 			private Vector3 vertexC;
 			private Vector3 vertexB;
@@ -67,7 +69,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private async void GenerateMesh(RenderTexture pointsBuffer) {
 			InitTextures(pointsBuffer);
 			GenerateTriangles();
-			var newMesh = await GenerateMarchingMesh();
+			var newMesh = useAsync ? await GenerateMarchingMeshAsync() : GenerateMarchingMesh();
 			MeshChangedEvent.Invoke(newMesh);
 		}
 
@@ -83,7 +85,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			ComputeHelper.Dispatch(triangleShader, numberOfCubesPerAxis, numberOfCubesPerAxis, numberOfCubesPerAxis);
 		}
 
-		private async Awaitable<Mesh> GenerateMarchingMesh() {
+		private async Awaitable<Mesh> GenerateMarchingMeshAsync() {
 			// Get number of triangles in the triangle buffer
 			ComputeBuffer.CopyCount(trianglesBuffer, triCountBuffer, 0);
 			var countRequest = await AsyncGPUReadback.RequestAsync(triCountBuffer);
@@ -96,10 +98,24 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			var trianglesRequest = await AsyncGPUReadback.RequestAsync(trianglesBuffer, numTris * Marshal.SizeOf(typeof(Triangle)), 0);
 			var tris = trianglesRequest.GetData<Triangle>();
 
+			return BuildMesh(tris.AsReadOnlySpan());
+		}
+		
+		private Mesh GenerateMarchingMesh() {
+			// Get number of triangles in the triangle buffer
+			ComputeBuffer.CopyCount(trianglesBuffer, triCountBuffer, 0);
+			int[] triCountArray = { 0 };
+			triCountBuffer.GetData(triCountArray);
+			var numTris = triCountArray[0];
+
+			// Get triangle data from shader
+			var tris = new Triangle[numTris];
+			trianglesBuffer.GetData(tris, 0, 0, numTris);
+
 			return BuildMesh(tris);
 		}
 
-		private Mesh BuildMesh(NativeArray<Triangle> tris) {
+		private Mesh BuildMesh(ReadOnlySpan<Triangle> tris) {
 			var numTris = tris.Length;
 			var mesh = new Mesh {
 				indexFormat = IndexFormat.UInt32
