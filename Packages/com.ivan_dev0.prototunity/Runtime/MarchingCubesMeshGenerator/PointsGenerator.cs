@@ -9,12 +9,13 @@ using UnityEngine.Experimental.Rendering;
 namespace PrototUnity.MarchingCubesMeshGenerator {
 	public class PointsGenerator : MonoBehaviour {
 		[SerializeField] private AbstractTextureGenerator textureGenerator;
+		[SerializeField] private int numPointsPerAxis;
 		[SerializeField] private Vector3 boundSize = Vector3.one;
 		
 		[SerializeField] private ComputeShader editShader;
 		
 		public Vector3 BoundSize => boundSize;
-		public int NumPointsPerAxis => textureGenerator.NumPointsPerAxis;
+		public int NumPointsPerAxis => numPointsPerAxis;
 		
 		public event UnityAction PointsGeneratedEvent = delegate { };
 		
@@ -51,7 +52,11 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			}
 
 			wasInitialized = true;
-			pointsBuffer = textureGenerator.GenerateTexture();
+			pointsBuffer = TextureUtils.CreateClearTexture(
+				NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis, GraphicsFormat.R32_SFloat, "PointsTexture3D"
+			);
+			textureGenerator.GenerateTexture(pointsBuffer);
+			
 			dugBuffer = TextureUtils.CreateClearTexture(
 				pointsBuffer.width, pointsBuffer.height, pointsBuffer.volumeDepth, GraphicsFormat.R8_UInt, "DugTexture3D"
 			);

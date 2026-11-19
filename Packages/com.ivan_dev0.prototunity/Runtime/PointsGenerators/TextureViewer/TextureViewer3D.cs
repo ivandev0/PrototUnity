@@ -1,7 +1,10 @@
+using PrototUnity.Utils;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 
 namespace PrototUnity.PointsGenerators.TextureViewer {
 	public class TextureViewer3D : MonoBehaviour {
+		[SerializeField] private int numPointsPerAxis;
 		[SerializeField] 
 		[Range(0, 1)] private float sliceDepth;
 		[SerializeField] private AbstractTextureGenerator textureRenderer;
@@ -16,7 +19,10 @@ namespace PrototUnity.PointsGenerators.TextureViewer {
 		void Start() {
 			material = new Material(textureShader);
 			GetComponent<MeshRenderer>().material = material;
-			renderTexture = textureRenderer.GenerateTexture();
+			renderTexture = TextureUtils.CreateClearTexture(
+				numPointsPerAxis, numPointsPerAxis, numPointsPerAxis, GraphicsFormat.R32_SFloat, "PointsTexture3D"
+			);
+			textureRenderer.GenerateTexture(renderTexture);
 		}
 
 		void Update() {
