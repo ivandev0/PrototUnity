@@ -93,6 +93,11 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			var tris = new Triangle[numTris];
 			trianglesBuffer.GetData(tris, 0, 0, numTris);
 
+			return BuildMesh(tris);
+		}
+
+		private Mesh BuildMesh(Triangle[] tris) {
+			var numTris = tris.Length;
 			var mesh = new Mesh {
 				indexFormat = IndexFormat.UInt32
 			};
