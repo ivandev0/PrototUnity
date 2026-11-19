@@ -1,6 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 using PrototUnity.Utils;
+using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering;
@@ -63,10 +64,10 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			triangleShader.SetBuffer(0, trianglesID, trianglesBuffer);
 		}
 
-		private void GenerateMesh(RenderTexture pointsBuffer) {
+		private async void GenerateMesh(RenderTexture pointsBuffer) {
 			InitTextures(pointsBuffer);
 			GenerateTriangles();
-			var newMesh = GenerateMarchingMesh();
+			var newMesh = await GenerateMarchingMesh();
 			MeshChangedEvent.Invoke(newMesh);
 		}
 
@@ -82,21 +83,23 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			ComputeHelper.Dispatch(triangleShader, numberOfCubesPerAxis, numberOfCubesPerAxis, numberOfCubesPerAxis);
 		}
 
-		private Mesh GenerateMarchingMesh() {
+		private async Awaitable<Mesh> GenerateMarchingMesh() {
 			// Get number of triangles in the triangle buffer
 			ComputeBuffer.CopyCount(trianglesBuffer, triCountBuffer, 0);
-			int[] triCountArray = { 0 };
-			triCountBuffer.GetData(triCountArray);
-			var numTris = triCountArray[0];
+			var countRequest = await AsyncGPUReadback.RequestAsync(triCountBuffer);
+			var numTris = countRequest.GetData<int>()[0];
+			if (numTris == 0) {
+				return BuildMesh(default);
+			}
 
 			// Get triangle data from shader
-			var tris = new Triangle[numTris];
-			trianglesBuffer.GetData(tris, 0, 0, numTris);
+			var trianglesRequest = await AsyncGPUReadback.RequestAsync(trianglesBuffer, numTris * Marshal.SizeOf(typeof(Triangle)), 0);
+			var tris = trianglesRequest.GetData<Triangle>();
 
 			return BuildMesh(tris);
 		}
 
-		private Mesh BuildMesh(Triangle[] tris) {
+		private Mesh BuildMesh(NativeArray<Triangle> tris) {
 			var numTris = tris.Length;
 			var mesh = new Mesh {
 				indexFormat = IndexFormat.UInt32
