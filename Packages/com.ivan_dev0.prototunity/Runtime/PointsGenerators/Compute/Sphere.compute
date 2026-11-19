@@ -1,6 +1,7 @@
 #pragma kernel CSMain
 
 RWTexture3D<float> points;
+RWTexture3D<uint> types;
 uint textureSize;
 float radius;
 

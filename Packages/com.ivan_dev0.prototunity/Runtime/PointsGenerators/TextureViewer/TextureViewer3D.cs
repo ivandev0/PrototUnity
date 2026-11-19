@@ -22,7 +22,10 @@ namespace PrototUnity.PointsGenerators.TextureViewer {
 			renderTexture = TextureUtils.CreateClearTexture(
 				numPointsPerAxis, numPointsPerAxis, numPointsPerAxis, GraphicsFormat.R32_SFloat, "PointsTexture3D"
 			);
-			textureRenderer.GenerateTexture(renderTexture);
+			var typesTexture = TextureUtils.CreateClearTexture(
+				numPointsPerAxis, numPointsPerAxis, numPointsPerAxis, GraphicsFormat.R32_SFloat, "PointsTexture3D"
+			);
+			textureRenderer.GenerateTexture(renderTexture, typesTexture);
 		}
 
 		void Update() {
