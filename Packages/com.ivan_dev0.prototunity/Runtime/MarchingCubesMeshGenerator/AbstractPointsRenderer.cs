@@ -1,7 +1,7 @@
 using UnityEngine;
 
 namespace PrototUnity.MarchingCubesMeshGenerator {
-	public abstract class AbstractMeshGenerator : MonoBehaviour {
+	public abstract class AbstractPointsRenderer : MonoBehaviour {
 		[SerializeField] protected PointsGenerator pointsGenerator;
 		
 		protected Vector3 BoundSize => pointsGenerator.BoundSize;

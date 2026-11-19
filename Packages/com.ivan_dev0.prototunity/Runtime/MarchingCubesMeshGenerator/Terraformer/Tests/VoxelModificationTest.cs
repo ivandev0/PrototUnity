@@ -3,18 +3,18 @@ using UnityEngine;
 
 namespace PrototUnity.MarchingCubesMeshGenerator.Terraformer.Tests {
 	internal class VoxelModificationTest : MonoBehaviour {
-		[SerializeField] private VoxelMeshGenerator voxelMeshGenerator;
+		[SerializeField] private VoxelPointsRenderer voxelPointsRenderer;
 		[SerializeField] private GameObject prefab;
 
 		private Matrix4x4 scaling;
 
 		private void OnEnable() {
-			scaling = Matrix4x4.Scale(voxelMeshGenerator.Scale);
-			voxelMeshGenerator.VoxelsModifiedEvent += OnVoxelsModifiedEvent;
+			scaling = Matrix4x4.Scale(voxelPointsRenderer.Scale);
+			voxelPointsRenderer.VoxelsModifiedEvent += OnVoxelsModifiedEvent;
 		}
 
 		private void OnDisable() {
-			voxelMeshGenerator.VoxelsModifiedEvent -= OnVoxelsModifiedEvent;
+			voxelPointsRenderer.VoxelsModifiedEvent -= OnVoxelsModifiedEvent;
 		}
 
 		private void OnVoxelsModifiedEvent(PointsGenerator.Modification[] modifications) {

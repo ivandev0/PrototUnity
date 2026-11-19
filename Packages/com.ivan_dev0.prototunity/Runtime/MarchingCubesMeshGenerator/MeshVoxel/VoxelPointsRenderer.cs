@@ -5,7 +5,7 @@ using UnityEngine.Events;
 using UnityEngine.Rendering;
 
 namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
-	public class VoxelMeshGenerator : AbstractMeshGenerator {
+	public class VoxelPointsRenderer : AbstractPointsRenderer {
 		[SerializeField] private ComputeShader voxelShader;
 		[SerializeField] private Material voxelMaterial;
 		[SerializeField] private Mesh voxelMesh;

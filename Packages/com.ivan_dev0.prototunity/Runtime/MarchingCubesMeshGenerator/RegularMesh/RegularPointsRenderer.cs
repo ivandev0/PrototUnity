@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PrototUnity.MarchingCubesMeshGenerator.RegularMesh { 
 	[RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
-	public class RegularMeshGenerator : MonoBehaviour {
+	public class RegularPointsRenderer : MonoBehaviour {
 		[SerializeField] private MarchingCubeMeshGenerator meshGenerator;
 		private MeshFilter meshFilter;
 

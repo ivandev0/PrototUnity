@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
-	public class VoronoiMeshGenerator : AbstractMeshGenerator {
+	public class VoronoiPointsRenderer : AbstractPointsRenderer {
 		[SerializeField] private AbstractVoronoiComputeGenerator voronoiGenerator;
 		[SerializeField] private ComputeShader voxelShader;
 		
