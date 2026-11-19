@@ -24,7 +24,14 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private static readonly int numPointsPerAxisID = Shader.PropertyToID("numPointsPerAxis");
 		
 		private const bool useAsync = true;
-		
+
+		private GenerationState generationState = GenerationState.Idle;
+		private enum GenerationState {
+			Idle, // No generation is running
+			Generating, // A generation is running, waiting for `trianglesBuffer`
+			GeneratingOutdated, // A generation is running, but points changed after it started, so new mesh will be outdated
+		}
+
 		private struct Triangle {
 			private Vector3 vertexC;
 			private Vector3 vertexB;
@@ -55,7 +62,19 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		private void OnPointsGenerated() {
-			GenerateMesh(pointsGenerator.pointsBuffer);
+			switch (generationState) {
+				case GenerationState.Idle: 
+					generationState = GenerationState.Generating;
+					GenerateMesh(pointsGenerator.pointsBuffer);
+					break;
+				case GenerationState.Generating:
+					// We are in generation process. Queue regeneration when finished.
+					generationState = GenerationState.GeneratingOutdated;
+					break;
+				case GenerationState.GeneratingOutdated:
+					// Regeneration is already scheduled and will run after finish.
+					break;
+			}
 		}
 
 		private void InitBuffer() {
@@ -71,6 +90,12 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			GenerateTriangles();
 			var newMesh = useAsync ? await GenerateMarchingMeshAsync() : GenerateMarchingMesh();
 			MeshChangedEvent.Invoke(newMesh);
+
+			var isOutdated = generationState == GenerationState.GeneratingOutdated;
+			generationState = GenerationState.Idle;
+			if (isOutdated) {
+				OnPointsGenerated();
+			}
 		}
 
 		private void InitTextures(RenderTexture pointsBuffer) {
