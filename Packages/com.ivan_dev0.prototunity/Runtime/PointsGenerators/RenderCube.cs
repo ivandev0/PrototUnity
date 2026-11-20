@@ -7,7 +7,6 @@ namespace PrototUnity.PointsGenerators {
 		[SerializeField] private uint size;
 		public uint Size => size;
 		
-		private static readonly int textureSizeID = Shader.PropertyToID("textureSize");
 		private static readonly int sizeID = Shader.PropertyToID("size");
 		
 		public override void GenerateTexture(RenderTexture texture, RenderTexture types) {

@@ -1,0 +1,26 @@
+#pragma kernel CSMain
+
+RWTexture3D<float> points;
+RWTexture3D<uint> types;
+uint textureSize;
+uint height;
+uint typeToFill;
+
+float calculateDensity(int3 cell)
+{
+    return cell[1] < height ? 1.0f : -1.0f;
+}
+
+static const int numThreads = 8;
+
+[numthreads(numThreads, numThreads, numThreads)]
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= textureSize || id.y >= textureSize || id.z >= textureSize)
+    {
+        return;
+    }
+
+    points[id] = calculateDensity(id);
+    if (points[id] > 0) types[id] = typeToFill;
+}
