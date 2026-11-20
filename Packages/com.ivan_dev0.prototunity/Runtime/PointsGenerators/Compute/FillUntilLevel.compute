@@ -20,6 +20,11 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     {
         return;
     }
+    
+    if (types[id] != 0)
+    {
+        return;
+    } 
 
     points[id] = calculateDensity(id);
     if (points[id] > 0) types[id] = typeToFill;

@@ -8,7 +8,7 @@ using UnityEngine.Experimental.Rendering;
 
 namespace PrototUnity.MarchingCubesMeshGenerator {
 	public class PointsGenerator : MonoBehaviour {
-		[SerializeField] private AbstractTextureGenerator textureGenerator;
+		[SerializeField] private AbstractTextureGenerator[] textureGenerators;
 		[SerializeField] private int numPointsPerAxis;
 		[SerializeField] private Vector3 boundSize = Vector3.one;
 		
@@ -59,7 +59,10 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			pointsTypeBuffer = TextureUtils.CreateClearTexture(
 				NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis, GraphicsFormat.R8_UInt, "PointsTypeTexture3D"
 			);
-			textureGenerator.GenerateTexture(pointsBuffer, pointsTypeBuffer);
+			
+			foreach (var textureGenerator in textureGenerators) { 
+				textureGenerator.GenerateTexture(pointsBuffer, pointsTypeBuffer);
+			}
 			
 			dugBuffer = TextureUtils.CreateClearTexture(
 				pointsBuffer.width, pointsBuffer.height, pointsBuffer.volumeDepth, GraphicsFormat.R8_UInt, "DugTexture3D"

@@ -44,7 +44,7 @@ void HideFacesInsideVolume_float(uint instanceId, float3 positionWS, float3 norm
     uint3 coord = IdToCoord(instanceId);
     int3 neighbor = coord + int3(round(normalWS));
     bool neighborIsInside = all(neighbor >= 0) && all(neighbor < numPointsPerAxis);
-    bool faceMustBeHidden = neighborIsInside && points[neighbor] > 0;
+    bool faceMustBeHidden = neighborIsInside && points[neighbor] > 0 && types[neighbor] == types[coord];
     // Hide face if it is completely inside the mesh, so we don't see them with cut through
     voxelPosition = faceMustBeHidden ? float3(0, 0, 0) : positionWS;
 }

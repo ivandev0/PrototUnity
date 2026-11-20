@@ -403,6 +403,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c87d34f814a45deb0512d3e9ce18756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.PointsGenerators.RenderSphere
+  pointType: 1
   computeShader: {fileID: 7200000, guid: 37f8ac8d0adfb40d880f846ec63b5aee, type: 3}
   radius: 30
 --- !u!64 &1655344324
@@ -510,7 +511,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76fe1854949e4806930dd4037ebd6903, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.PointsGenerator
-  textureGenerator: {fileID: 1655344323}
+  textureGenerators:
+  - {fileID: 1655344323}
   numPointsPerAxis: 100
   boundSize: {x: 5, y: 5, z: 5}
   editShader: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}

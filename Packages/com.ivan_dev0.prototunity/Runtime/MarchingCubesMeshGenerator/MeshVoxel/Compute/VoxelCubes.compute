@@ -23,6 +23,11 @@ bool isInsideMesh(uint3 position)
                 if (j + position.y < 0 || position.y + j >= numPointsPerAxis.y) return false;
                 if (k + position.z < 0 || position.z + k >= numPointsPerAxis.z) return false;
 
+                if (types[position + int3(i, j, k)] != typeToRender)
+                {
+                    return false;
+                }
+                
                 if (points[position + int3(i, j, k)] <= 0)
                 {
                     return false;
