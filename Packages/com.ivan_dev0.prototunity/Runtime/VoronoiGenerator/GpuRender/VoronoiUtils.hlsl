@@ -1,7 +1,7 @@
 #ifndef VORONOI
 #define VORONOI
 
-#include "Packages/com.ivan_dev0.prototunity/Runtime/MarchingCubesMeshGenerator/MeshVoxel/Compute/VoxelUtils.compute"
+#include "Packages/com.ivan_dev0.prototunity/Runtime/MarchingCubesMeshGenerator/MeshVoxel/Compute/VoxelUtils.hlsl"
 
 struct VoronoiCell
 {

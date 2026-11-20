@@ -24,5 +24,5 @@ uint voxelIdToIndex(Voxel voxel)
 
 int getVoxelType(Voxel voxel)
 {
-    return types[voxelIdToIndex(voxel)];
+    return types[voxel.id]; 
 }
