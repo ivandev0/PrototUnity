@@ -1,3 +1,4 @@
+using System;
 using PrototUnity.Utils;
 using UnityEngine;
 
@@ -14,6 +15,7 @@ namespace PrototUnity.PointsGenerators {
 			computeShader.SetTexture(0, typesID, types);
 			computeShader.SetInt(textureSizeID, texture.width);
 			computeShader.SetFloat(radiusID, radius);
+			computeShader.SetInt(typeToFillID, (int) pointType);
 			
 			ComputeHelper.Dispatch(computeShader, texture.width, texture.height, texture.volumeDepth);
 		}

@@ -4,6 +4,7 @@ RWTexture3D<float> points;
 RWTexture3D<uint> types;
 uint textureSize;
 float radius;
+uint typeToFill;
 
 float calculateDensity(int3 cell)
 {
@@ -23,4 +24,5 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     }
 
     points[id] = calculateDensity(id);
+    if (points[id] > 0) types[id] = typeToFill;
 }
