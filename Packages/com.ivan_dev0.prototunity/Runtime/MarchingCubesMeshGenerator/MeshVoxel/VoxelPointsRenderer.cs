@@ -50,13 +50,15 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			// Runtime data goes into the property block, not into the shared material asset.
 			// Otherwise, saving assets during play mode re-serializes the material and resets values.
 			propertyBlock = new MaterialPropertyBlock();
+			propertyBlock.SetVector(numPointsPerAxisID, new Vector3(NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis));
+			propertyBlock.SetInt(typeToRenderID, (int) pointTypeToRender);
 
 			var numVoxels = NumPointsPerAxis * NumPointsPerAxis * NumPointsPerAxis;
 			voxelsBuffer = new ComputeBuffer(numVoxels, Marshal.SizeOf(typeof(Voxel)), ComputeBufferType.Append);
 			propertyBlock.SetBuffer(voxelsID, voxelsBuffer);
+
 			colorTexture = VoronoiGenerator.Utils.CreateRandomColors(0, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			propertyBlock.SetTexture(colorsID, colorTexture);
-			propertyBlock.SetVector(numPointsPerAxisID, new Vector3(NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis));
 
 			var voxelSize = Scale;
 			var range = new Vector2(-voxelSize.x * 2, voxelSize.x * 2);
@@ -74,7 +76,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 
 		private void InitTextures() {
 			voxelShader.SetTexture(0, pointsID, pointsGenerator.pointsBuffer);
+			voxelShader.SetTexture(0, typesID, pointsGenerator.pointsTypeBuffer);
 			propertyBlock.SetTexture(pointsID, pointsGenerator.pointsBuffer);
+			propertyBlock.SetTexture(typesID, pointsGenerator.pointsTypeBuffer);
 			propertyBlock.SetTexture(dugAreaID, pointsGenerator.dugBuffer);
 		}
 
@@ -82,6 +86,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			voxelsBuffer.SetCounterValue(0);
 			voxelShader.SetBuffer(0, voxelsID, voxelsBuffer);
 			voxelShader.SetInts(numPointsPerAxisID, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
+			voxelShader.SetInt(typeToRenderID, (int) pointTypeToRender);
+			
 			ComputeHelper.Dispatch(voxelShader, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			// `CopyCount` fills `instanceCount`. Happens on GPU
 			GraphicsBuffer.CopyCount(voxelsBuffer, drawArgsBuffer, sizeof(uint));

@@ -41,6 +41,11 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     {
         return;
     }
+    
+    if (types[id] != typeToRender)
+    {
+        return;
+    }
 
     float density = sampleDensity(id);
     if (density <= 0) return;

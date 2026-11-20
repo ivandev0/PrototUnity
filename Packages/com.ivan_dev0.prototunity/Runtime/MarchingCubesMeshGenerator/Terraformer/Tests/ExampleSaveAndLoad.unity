@@ -498,6 +498,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c87d34f814a45deb0512d3e9ce18756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.PointsGenerators.RenderSphere
+  pointType: 1
   computeShader: {fileID: 7200000, guid: 37f8ac8d0adfb40d880f846ec63b5aee, type: 3}
   radius: 30
 --- !u!64 &1655344324
@@ -857,6 +858,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SebLague.MarchingCubes.GenerateMesh
   pointsGenerator: {fileID: 2120854194}
+  pointTypeToRender: 1
   voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
   voxelMaterial: {fileID: 2100000, guid: c5d98cb266a3242bcb2383d499e65a4b, type: 2}
   voxelMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
@@ -873,6 +875,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce1d793e91304199b790bccbc53836d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SebLague.MarchingCubes.RenderCube
+  pointType: 1
   computeShader: {fileID: 7200000, guid: f2d895955f0a493ebea624070f8b573b, type: 3}
   size: 30
 --- !u!114 &2120854190
@@ -887,6 +890,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c87d34f814a45deb0512d3e9ce18756, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SebLague.MarchingCubes.RenderSphere
+  pointType: 1
   computeShader: {fileID: 7200000, guid: 37f8ac8d0adfb40d880f846ec63b5aee, type: 3}
   radius: 70
 --- !u!4 &2120854191
