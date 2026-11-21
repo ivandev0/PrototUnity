@@ -62,6 +62,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		private void OnPointsGenerated() {
+			if (!this || !isActiveAndEnabled) return;
 			switch (generationState) {
 				case GenerationState.Idle: 
 					generationState = GenerationState.Generating;
@@ -120,6 +121,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			}
 
 			// Get triangle data from shader
+			if (!this || !isActiveAndEnabled) return BuildMesh(default);
 			var trianglesRequest = await AsyncGPUReadback.RequestAsync(trianglesBuffer, numTris * Marshal.SizeOf(typeof(Triangle)), 0);
 			var tris = trianglesRequest.GetData<Triangle>();
 
