@@ -1,3 +1,15 @@
 fileFormatVersion: 2
 guid: 76fe1854949e4806930dd4037ebd6903
-timeCreated: 1794861649
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - editShader: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
+  - pointsBuffer: {instanceID: 0}
+  - pointsTypeBuffer: {instanceID: 0}
+  - dugBuffer: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
