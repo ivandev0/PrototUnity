@@ -14,7 +14,7 @@ namespace PrototUnity.Utils {
 			var threadGroupSizes = GetThreadGroupSizes(cs, kernelIndex);
 			var numGroupsX = Mathf.CeilToInt(numIterationsX / (float)threadGroupSizes.x);
 			var numGroupsY = Mathf.CeilToInt(numIterationsY / (float)threadGroupSizes.y);
-			var numGroupsZ = Mathf.CeilToInt(numIterationsZ / (float)threadGroupSizes.y);
+			var numGroupsZ = Mathf.CeilToInt(numIterationsZ / (float)threadGroupSizes.z);
 			cs.Dispatch(kernelIndex, numGroupsX, numGroupsY, numGroupsZ);
 		}
 
