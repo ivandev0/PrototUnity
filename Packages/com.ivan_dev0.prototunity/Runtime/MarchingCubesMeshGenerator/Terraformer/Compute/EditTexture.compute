@@ -8,9 +8,11 @@ struct Modification
 };
 
 RWTexture3D<float> points;
+Texture3D<uint> types;
 RWTexture3D<uint> dugArea; // 1 - the point was solid and became empty because of digging, 0 - otherwise
 AppendStructuredBuffer<Modification> modifiedCells;
 int textureSize;
+int typeToModify;
 int3 brushCenter;
 int brushRadius;
 float deltaTime;
@@ -63,6 +65,8 @@ void CSMain(int3 id : SV_DispatchThreadID)
     {
         return;
     }
+    
+    if (types[id] != typeToModify) return;
 
     int3 offset = id - brushCenter;
     int sqrDst = dot(offset, offset);

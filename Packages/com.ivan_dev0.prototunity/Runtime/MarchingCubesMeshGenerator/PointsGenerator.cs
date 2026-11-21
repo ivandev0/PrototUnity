@@ -34,7 +34,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private bool wasInitialized;
 		
 		private static readonly int pointsID = Shader.PropertyToID("points");
+		private static readonly int typesID = Shader.PropertyToID("types");
 		private static readonly int dugAreaID = Shader.PropertyToID("dugArea");
+		private static readonly int typeToModifyID = Shader.PropertyToID("typeToModify");
 		private static readonly int textureSizeID = Shader.PropertyToID("textureSize");
 		private static readonly int modifiedCellsID = Shader.PropertyToID("modifiedCells");
 		private static readonly int brushCenterID = Shader.PropertyToID("brushCenter");
@@ -68,6 +70,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 				pointsBuffer.width, pointsBuffer.height, pointsBuffer.volumeDepth, GraphicsFormat.R8_UInt, "DugTexture3D"
 			);
 			editShader.SetTexture(0, pointsID, pointsBuffer);
+			editShader.SetTexture(0, typesID, pointsTypeBuffer);
 			editShader.SetTexture(0, dugAreaID, dugBuffer);
 			
 			var numberOfCubesPerAxis = NumPointsPerAxis - 1;
@@ -78,7 +81,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			PointsGeneratedEvent.Invoke();
 		}
 		
-		public void Terraform(Vector3 point, float terraformWeight, float terraformRadius) {
+		public void Terraform(Vector3 point, TexturePointType type, float terraformWeight, float terraformRadius) {
 			modifiedCellsBuffer.SetCounterValue(0);
 			
 			var boundsSize = BoundSize.x;
@@ -86,6 +89,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			var worldSizeInOnePixel = boundsSize / textureSize;
 			var terraformPixelRadius = Mathf.CeilToInt(terraformRadius / worldSizeInOnePixel);
 			var texturePosition = GetTexturePosition(point, textureSize, boundsSize);
+			editShader.SetInt(typeToModifyID, (int) type);
 			editShader.SetInt(textureSizeID, textureSize);
 			editShader.SetInts(brushCenterID, texturePosition.x, texturePosition.y, texturePosition.z);
 			editShader.SetInt(brushRadiusID, terraformPixelRadius);
