@@ -1,8 +1,18 @@
 using UnityEngine;
 
-namespace PrototUnity.VoronoiGenerator {
-	public static class Utils {
-		public static Texture3D CreateRandomColors(int seed, int width, int height, int depth) {
+namespace PrototUnity.PointsGenerators.Utils {
+	public abstract class ColorProvider : MonoBehaviour {
+		public abstract Texture3D CreateColors(int width, int height, int depth);
+	}
+
+	public class RandomColorProvider : ColorProvider {
+		[SerializeField] private int seed = 0;
+
+		public override Texture3D CreateColors(int width, int height, int depth) {
+			return CreateColors(seed, width, height, depth);
+		}
+
+		public static Texture3D CreateColors(int seed, int width, int height, int depth) {
 			Random.InitState(seed);
 			var colors = new Color[width * height * depth];
 

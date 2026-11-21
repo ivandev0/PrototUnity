@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using PrototUnity.PointsGenerators.Utils;
 using PrototUnity.Utils;
 using UnityEngine;
 using UnityEngine.Events;
@@ -57,7 +58,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			voxelsBuffer = new ComputeBuffer(numVoxels, Marshal.SizeOf(typeof(Voxel)), ComputeBufferType.Append);
 			propertyBlock.SetBuffer(voxelsID, voxelsBuffer);
 
-			colorTexture = VoronoiGenerator.Utils.CreateRandomColors(0, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
+			colorTexture = RandomColorProvider.CreateColors(0, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			propertyBlock.SetTexture(colorsID, colorTexture);
 
 			var voxelSize = Scale;

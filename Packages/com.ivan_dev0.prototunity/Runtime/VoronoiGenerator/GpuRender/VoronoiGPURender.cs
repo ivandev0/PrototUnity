@@ -1,4 +1,5 @@
 using JetBrains.Annotations;
+using PrototUnity.PointsGenerators.Utils;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -44,7 +45,7 @@ namespace PrototUnity.VoronoiGenerator.GpuRender {
 			voronoiMaterial.SetBuffer(cellsID, voronoiCellBuffer);
 			voronoiMaterial.SetBuffer(verticesID, voronoiVertexBuffer);
 
-			var colorTexture = Utils.CreateRandomColors(0, size.x, size.y, size.z);
+			var colorTexture = RandomColorProvider.CreateColors(0, size.x, size.y, size.z);
 			voronoiMaterial.SetTexture(colorsID, colorTexture);
 			voronoiMaterial.SetVector(numPointsPerAxisID, new Vector3(size.x, size.y, size.z));
 		}
