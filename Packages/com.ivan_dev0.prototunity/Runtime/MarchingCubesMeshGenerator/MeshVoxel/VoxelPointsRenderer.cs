@@ -11,6 +11,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		[SerializeField] private Material voxelMaterial;
 		[SerializeField] private Mesh voxelMesh;
 		[SerializeField] private bool differentHeight;
+		[SerializeField] private ColorProvider colorProvider;
 		
 		private struct Voxel {
 			private Vector3Int id;
@@ -33,6 +34,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		private static readonly int heightsID = Shader.PropertyToID("heights");
 
 		protected override void BeforePointGeneration() {
+			if (colorProvider == null) colorProvider = gameObject.AddComponent<RandomColorProvider>();
 			CreateBuffers();
 		}
 
@@ -58,7 +60,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			voxelsBuffer = new ComputeBuffer(numVoxels, Marshal.SizeOf(typeof(Voxel)), ComputeBufferType.Append);
 			propertyBlock.SetBuffer(voxelsID, voxelsBuffer);
 
-			colorTexture = RandomColorProvider.CreateColors(0, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
+			colorTexture = colorProvider.CreateColors(NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			propertyBlock.SetTexture(colorsID, colorTexture);
 
 			var voxelSize = Scale;

@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace PrototUnity.Utils {
 	public static class RandomUtils {
@@ -11,6 +13,16 @@ namespace PrototUnity.Utils {
 		
 		public static T GetRandom<T>(this T[] array) {
 			return array[Random.Range(0, array.Length)];
+		}
+
+		public static T WithNewSeed<T>(int seed, Func<T> func) {
+			var previousState = Random.state;
+			try { 
+				Random.InitState(seed);
+				return func();
+			} finally {
+				Random.state = previousState;
+			}
 		}
 	}
 }
