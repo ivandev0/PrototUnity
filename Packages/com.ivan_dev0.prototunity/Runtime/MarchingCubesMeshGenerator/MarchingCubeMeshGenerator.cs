@@ -84,6 +84,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			var maxTriangleCount = numVoxels * 5;
 			trianglesBuffer = new ComputeBuffer(maxTriangleCount, Marshal.SizeOf(typeof(Triangle)), ComputeBufferType.Append);
 			triangleShader.SetBuffer(0, trianglesID, trianglesBuffer);
+			triCountBuffer = new ComputeBuffer(1, sizeof(int), ComputeBufferType.Raw);
 		}
 
 		private async void GenerateMesh(RenderTexture pointsBuffer) {
@@ -102,7 +103,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private void InitTextures(RenderTexture pointsBuffer) {
 			triangleShader.SetInts(numPointsPerAxisID, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
 			triangleShader.SetTexture(0, pointsID, pointsBuffer);
-			triCountBuffer = new ComputeBuffer(1, sizeof(int), ComputeBufferType.Raw);
 		}
 		
 		private void GenerateTriangles() {
