@@ -222,6 +222,7 @@ GameObject:
   - component: {fileID: 249073861}
   - component: {fileID: 249073856}
   - component: {fileID: 249073854}
+  - component: {fileID: 249073862}
   m_Layer: 0
   m_Name: VoxelGeneratorMeshTest_Water
   m_TagString: Untagged
@@ -247,6 +248,7 @@ MonoBehaviour:
   voxelMaterial: {fileID: 2100000, guid: c5d98cb266a3242bcb2383d499e65a4b, type: 2}
   voxelMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
   differentHeight: 0
+  colorProvider: {fileID: 249073862}
 --- !u!114 &249073856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277,6 +279,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &249073862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249073851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 286b12e7c2e645f59f49d1aeec58e021, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.PointsGenerators.Utils.WaterColorProvider
+  seed: 0
 --- !u!1 &744395678
 GameObject:
   m_ObjectHideFlags: 0
@@ -413,6 +428,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2120854191}
+  - component: {fileID: 2120854196}
   - component: {fileID: 2120854189}
   - component: {fileID: 2120854194}
   - component: {fileID: 2120854193}
@@ -443,6 +459,7 @@ MonoBehaviour:
   voxelMaterial: {fileID: 2100000, guid: c5d98cb266a3242bcb2383d499e65a4b, type: 2}
   voxelMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
   differentHeight: 0
+  colorProvider: {fileID: 2120854196}
 --- !u!114 &2120854189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -518,6 +535,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.GeneratorTest
   pointsGenerator: {fileID: 2120854194}
+--- !u!114 &2120854196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120854184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4eda069f49d4d94af3bb46eabf7f05d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.PointsGenerators.Utils.SandColorProvider
+  seed: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
