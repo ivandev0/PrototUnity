@@ -12,6 +12,10 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			meshGenerator.MeshChangedEvent += OnMeshChangedEvent;
 		}
 
+		private void OnDisable() {
+			meshGenerator.MeshChangedEvent -= OnMeshChangedEvent;
+		}
+
 		private void OnMeshChangedEvent(Mesh mesh) {
 			meshCollider.sharedMesh = mesh; 
 		}
