@@ -19,7 +19,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private ComputeBuffer triCountBuffer;
 		
 		private Vector3 BoundSize => pointsGenerator.BoundSize;
-		private int NumPointsPerAxis => pointsGenerator.NumPointsPerAxis;
+		private Vector3Int NumPointsPerAxis => pointsGenerator.NumPointsPerAxis;
 		
 		private static readonly int pointsID = Shader.PropertyToID("points");
 		private static readonly int typesID = Shader.PropertyToID("types");
@@ -83,8 +83,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		private void InitBuffer() {
-			var numberOfCubesPerAxis = NumPointsPerAxis - 1;
-			var numVoxels = numberOfCubesPerAxis * numberOfCubesPerAxis * numberOfCubesPerAxis;
+			var numberOfCubesPerAxis = NumPointsPerAxis - Vector3Int.one;
+			var numVoxels = numberOfCubesPerAxis.x * numberOfCubesPerAxis.y * numberOfCubesPerAxis.z;
 			var maxTriangleCount = numVoxels * 5;
 			trianglesBuffer = new ComputeBuffer(maxTriangleCount, Marshal.SizeOf(typeof(Triangle)), ComputeBufferType.Append);
 			triangleShader.SetBuffer(0, trianglesID, trianglesBuffer);
@@ -106,15 +106,15 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		private void InitTextures(RenderTexture pointsBuffer, RenderTexture types) {
-			triangleShader.SetInts(numPointsPerAxisID, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
+			triangleShader.SetInts(numPointsPerAxisID, NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z);
 			triangleShader.SetTexture(0, pointsID, pointsBuffer);
 			triangleShader.SetTexture(0, typesID, types);
 		}
 		
 		private void GenerateTriangles() {
-			var numberOfCubesPerAxis = NumPointsPerAxis - 1;
+			var numberOfCubesPerAxis = NumPointsPerAxis - Vector3Int.one;
 			trianglesBuffer.SetCounterValue(0);
-			ComputeHelper.Dispatch(triangleShader, numberOfCubesPerAxis, numberOfCubesPerAxis, numberOfCubesPerAxis);
+			ComputeHelper.Dispatch(triangleShader, numberOfCubesPerAxis.x, numberOfCubesPerAxis.y, numberOfCubesPerAxis.z);
 		}
 
 		private async Awaitable<Mesh> GenerateMarchingMeshAsync() {
@@ -159,7 +159,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			for (var i = 0; i < numTris; i++) {
 				for (var j = 0; j < 3; j++) {
 					meshTriangles[i * 3 + j] = i * 3 + j;
-					vertices[i * 3 + j] = Vector3.Scale(tris[i][j] / NumPointsPerAxis, BoundSize);
+					vertices[i * 3 + j] = Vector3.Scale(VectorUtils.Divide(tris[i][j], NumPointsPerAxis), BoundSize);
 				}
 			}
 

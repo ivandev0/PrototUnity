@@ -640,7 +640,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SebLague.MarchingCubes.RenderCube
   pointType: 1
   computeShader: {fileID: 7200000, guid: f2d895955f0a493ebea624070f8b573b, type: 3}
-  size: 30
+  size: {x: 30, y: 30, z: 30}
 --- !u!114 &2120854190
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -712,7 +712,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.PointsGenerator
   textureGenerators:
   - {fileID: 2120854190}
-  numPointsPerAxis: 200
+  numPointsPerAxis: {x: 200, y: 200, z: 200}
   boundSize: {x: 5, y: 5, z: 5}
   editShader: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
 --- !u!114 &2120854195

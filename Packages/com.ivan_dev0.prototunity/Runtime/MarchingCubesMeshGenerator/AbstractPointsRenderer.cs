@@ -7,7 +7,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		[SerializeField] protected TexturePointType pointTypeToRender;
 		
 		protected Vector3 BoundSize => pointsGenerator.BoundSize;
-		protected int NumPointsPerAxis => pointsGenerator.NumPointsPerAxis;
+		protected Vector3Int NumPointsPerAxis => pointsGenerator.NumPointsPerAxis;
 		
 		protected static readonly int pointsID = Shader.PropertyToID("points");
 		protected static readonly int typesID = Shader.PropertyToID("types");

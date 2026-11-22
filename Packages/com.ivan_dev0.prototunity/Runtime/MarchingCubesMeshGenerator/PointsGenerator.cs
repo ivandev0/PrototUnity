@@ -9,13 +9,13 @@ using UnityEngine.Experimental.Rendering;
 namespace PrototUnity.MarchingCubesMeshGenerator {
 	public class PointsGenerator : MonoBehaviour {
 		[SerializeField] private AbstractTextureGenerator[] textureGenerators;
-		[SerializeField] private int numPointsPerAxis;
+		[SerializeField] private Vector3Int numPointsPerAxis;
 		[SerializeField] private Vector3 boundSize = Vector3.one;
 		
 		[SerializeField] private ComputeShader editShader;
 		
 		public Vector3 BoundSize => boundSize;
-		public int NumPointsPerAxis => numPointsPerAxis;
+		public Vector3Int NumPointsPerAxis => numPointsPerAxis;
 		
 		public event UnityAction PointsGeneratedEvent = delegate { };
 		
@@ -56,10 +56,10 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 
 			wasInitialized = true;
 			pointsBuffer = TextureUtils.CreateClearTexture(
-				NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis, GraphicsFormat.R32_SFloat, "PointsTexture3D"
+				NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z, GraphicsFormat.R32_SFloat, "PointsTexture3D"
 			);
 			pointsTypeBuffer = TextureUtils.CreateClearTexture(
-				NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis, GraphicsFormat.R8_UInt, "PointsTypeTexture3D"
+				NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z, GraphicsFormat.R8_UInt, "PointsTypeTexture3D"
 			);
 			
 			foreach (var textureGenerator in textureGenerators) { 
@@ -73,8 +73,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			editShader.SetTexture(0, typesID, pointsTypeBuffer);
 			editShader.SetTexture(0, dugAreaID, dugBuffer);
 			
-			var numberOfCubesPerAxis = NumPointsPerAxis - 1;
-			var numVoxels = numberOfCubesPerAxis * numberOfCubesPerAxis * numberOfCubesPerAxis;
+			var numberOfCubesPerAxis = NumPointsPerAxis - Vector3Int.one;
+			var numVoxels = numberOfCubesPerAxis.x * numberOfCubesPerAxis.y * numberOfCubesPerAxis.z;
 
 			modifiedCellsBuffer = new ComputeBuffer(numVoxels, Marshal.SizeOf<Modification>(), ComputeBufferType.Append);
 			editShader.SetBuffer(0, modifiedCellsID, modifiedCellsBuffer);
@@ -84,26 +84,26 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		public void Terraform(Vector3 point, TexturePointType type, float terraformWeight, float terraformRadius) {
 			modifiedCellsBuffer.SetCounterValue(0);
 			
-			var boundsSize = BoundSize.x;
+			var boundsSize = BoundSize;
 			var textureSize = NumPointsPerAxis;
-			var worldSizeInOnePixel = boundsSize / textureSize;
-			var terraformPixelRadius = Mathf.CeilToInt(terraformRadius / worldSizeInOnePixel);
+			var worldSizeInOnePixel = VectorUtils.Divide(boundsSize, textureSize);
+			var terraformPixelRadius = VectorUtils.Divide(terraformRadius, worldSizeInOnePixel).CeilToInt();
 			var texturePosition = GetTexturePosition(point, textureSize, boundsSize);
 			editShader.SetInt(typeToModifyID, (int) type);
-			editShader.SetInt(textureSizeID, textureSize);
+			editShader.SetInts(textureSizeID, textureSize.x, textureSize.y, textureSize.z);
 			editShader.SetInts(brushCenterID, texturePosition.x, texturePosition.y, texturePosition.z);
-			editShader.SetInt(brushRadiusID, terraformPixelRadius);
+			editShader.SetInts(brushRadiusID, terraformPixelRadius.x, terraformPixelRadius.y, terraformPixelRadius.z);
 			editShader.SetFloat(deltaTimeID, Time.deltaTime);
 			editShader.SetFloat(weightID, terraformWeight);
 			
-			ComputeHelper.Dispatch(editShader, textureSize, textureSize, textureSize);
+			ComputeHelper.Dispatch(editShader, textureSize.x, textureSize.y, textureSize.z);
 		
 			PointsGeneratedEvent.Invoke();
 		}
 		
-		private static Vector3Int GetTexturePosition(Vector3 worldPosition, int textureSize, float cubeSize) {
-			var textureNormalizedCoordinates = ((worldPosition + Vector3.one * (cubeSize * 0.5f)) / cubeSize).Clamp01();
-			return (textureNormalizedCoordinates * (textureSize - 1)).RoundToInt();
+		private static Vector3Int GetTexturePosition(Vector3 worldPosition, Vector3Int textureSize, Vector3 cubeSize) {
+			var textureNormalizedCoordinates = VectorUtils.Divide(worldPosition + (cubeSize * 0.5f), cubeSize).Clamp01();
+			return Vector3.Scale(textureNormalizedCoordinates, textureSize - Vector3Int.one).RoundToInt();
 		}
 		
 		private void ReleaseBuffers() {

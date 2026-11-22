@@ -24,7 +24,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		private GraphicsBuffer drawArgsBuffer;
 		private MaterialPropertyBlock propertyBlock;
 
-		public Vector3 Scale => BoundSize / NumPointsPerAxis;
+		public Vector3 Scale => VectorUtils.Divide(BoundSize, NumPointsPerAxis);
 		public event UnityAction<PointsGenerator.Modification[]> VoxelsModifiedEvent = delegate { }; 
 
 		private static readonly int voxelsID = Shader.PropertyToID("voxels");
@@ -53,14 +53,14 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			// Runtime data goes into the property block, not into the shared material asset.
 			// Otherwise, saving assets during play mode re-serializes the material and resets values.
 			propertyBlock = new MaterialPropertyBlock();
-			propertyBlock.SetVector(numPointsPerAxisID, new Vector3(NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis));
+			propertyBlock.SetVector(numPointsPerAxisID, (Vector3) NumPointsPerAxis);
 			propertyBlock.SetInt(typeToRenderID, (int) pointTypeToRender);
 
-			var numVoxels = NumPointsPerAxis * NumPointsPerAxis * NumPointsPerAxis;
+			var numVoxels = NumPointsPerAxis.x * NumPointsPerAxis.y * NumPointsPerAxis.z;
 			voxelsBuffer = new ComputeBuffer(numVoxels, Marshal.SizeOf(typeof(Voxel)), ComputeBufferType.Append);
 			propertyBlock.SetBuffer(voxelsID, voxelsBuffer);
 
-			colorTexture = colorProvider.CreateColors(NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
+			colorTexture = colorProvider.CreateColors(NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z);
 			propertyBlock.SetTexture(colorsID, colorTexture);
 
 			var voxelSize = Scale;
@@ -88,10 +88,10 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		private void GenerateVoxels() {
 			voxelsBuffer.SetCounterValue(0);
 			voxelShader.SetBuffer(0, voxelsID, voxelsBuffer);
-			voxelShader.SetInts(numPointsPerAxisID, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
+			voxelShader.SetInts(numPointsPerAxisID, NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z);
 			voxelShader.SetInt(typeToRenderID, (int) pointTypeToRender);
 			
-			ComputeHelper.Dispatch(voxelShader, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
+			ComputeHelper.Dispatch(voxelShader, NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z);
 			// `CopyCount` fills `instanceCount`. Happens on GPU
 			GraphicsBuffer.CopyCount(voxelsBuffer, drawArgsBuffer, sizeof(uint));
 		}

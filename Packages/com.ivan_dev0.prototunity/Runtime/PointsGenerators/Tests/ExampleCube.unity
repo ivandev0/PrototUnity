@@ -210,7 +210,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PrototUnity::PrototUnity.PointsGenerators.RenderCube
   pointType: 1
   computeShader: {fileID: 7200000, guid: f2d895955f0a493ebea624070f8b573b, type: 3}
-  size: 30
+  size: {x: 30, y: 30, z: 30}
 --- !u!4 &389492620
 Transform:
   m_ObjectHideFlags: 0

@@ -2,8 +2,8 @@
 
 RWTexture3D<float> points;
 RWTexture3D<uint> types;
-uint textureSize;
-uint size;
+uint3 textureSize;
+uint3 size;
 uint typeToFill;
 
 float calculateDensity(int3 cell)
@@ -11,10 +11,7 @@ float calculateDensity(int3 cell)
     float3 center = (textureSize - 1) * 0.5f;
     float3 p = float3(cell) - center;
 
-    bool inside =
-        abs(p.x) <= size &&
-        abs(p.y) <= size &&
-        abs(p.z) <= size;
+    bool inside = all(abs(p) <= float3(size));
 
     return inside ? 1.0f : -1.0f;
 }
@@ -24,8 +21,7 @@ static const int numThreads = 8;
 [numthreads(numThreads, numThreads, numThreads)]
 void CSMain(uint3 id : SV_DispatchThreadID)
 {
-    if (id.x >= textureSize || id.y >= textureSize || id.z >= textureSize)
-    {
+    if (any(id >= textureSize)) {
         return;
     }
 

@@ -13,7 +13,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 		[SerializeField] private ComputeShader voronoiShader;
 		[SerializeField] private Material voronoiMaterial;
 		
-		private int NumVoxels => NumPointsPerAxis * NumPointsPerAxis * NumPointsPerAxis;
+		private int NumVoxels => NumPointsPerAxis.x * NumPointsPerAxis.y * NumPointsPerAxis.z;
 		
 		private struct Voxel {
 			private Vector3Int id;
@@ -33,9 +33,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 		private static readonly int idsToRenderID = Shader.PropertyToID("idsToRender");
 
 		private void Start() {
-			var voronoiCount = voronoiGenerator.Size.x * voronoiGenerator.Size.y * voronoiGenerator.Size.z;
-			if (voronoiCount != NumVoxels) {
-				Debug.LogError($"Voronoi generator size {voronoiCount} does not match voxels amount from point generator {NumVoxels}");
+			if (voronoiGenerator.Size != NumPointsPerAxis) {
+				Debug.LogError($"Voronoi generator size {voronoiGenerator.Size} does not match size from point generator {NumPointsPerAxis}");
 			}
 		}
 
@@ -50,9 +49,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 			
 			voronoiMaterial.enableInstancing = true;
 			voronoiMaterial.SetBuffer(idsToRenderID, voxelsBuffer);
-			colorTexture = RandomColorProvider.CreateColors(0, NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis);
+			colorTexture = RandomColorProvider.CreateColors(0, NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z);
 			voronoiMaterial.SetTexture(colorsID, colorTexture);
-			voronoiMaterial.SetVector(numPointsPerAxisID, new Vector3(NumPointsPerAxis, NumPointsPerAxis, NumPointsPerAxis));
+			voronoiMaterial.SetVector(numPointsPerAxisID, new Vector3(NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z));
 			voronoiMaterial.SetBuffer(cellsID, voronoiGenerator.VoronoiCellsBuffer);
 			voronoiMaterial.SetBuffer(verticesID, voronoiGenerator.VoronoiVerticesBuffer);
 			
@@ -86,9 +85,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 			var numVoxels = NumPointsPerAxis;
 			voxelsBuffer.SetCounterValue(0);
 			voxelShader.SetBuffer(0, voxelsID, voxelsBuffer);
-			voxelShader.SetInts(numPointsPerAxisID, numVoxels, numVoxels, numVoxels);
+			voxelShader.SetInts(numPointsPerAxisID, numVoxels.x, numVoxels.y, numVoxels.z);
 			voxelShader.SetInt(typeToRenderID, (int) pointTypeToRender);
-			ComputeHelper.Dispatch(voxelShader, numVoxels, numVoxels, numVoxels);
+			ComputeHelper.Dispatch(voxelShader, numVoxels.x, numVoxels.y, numVoxels.z);
 		}
 
 		private void Update() {

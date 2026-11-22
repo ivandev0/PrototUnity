@@ -11,10 +11,10 @@ RWTexture3D<float> points;
 Texture3D<uint> types;
 RWTexture3D<uint> dugArea; // 1 - the point was solid and became empty because of digging, 0 - otherwise
 AppendStructuredBuffer<Modification> modifiedCells;
-int textureSize;
+uint3 textureSize;
 int typeToModify;
 int3 brushCenter;
-int brushRadius;
+int3 brushRadius;
 float deltaTime;
 float weight;
 
@@ -57,8 +57,7 @@ void fillDugTexture(uint3 id, float oldValue, float newValue)
 void CSMain(int3 id : SV_DispatchThreadID)
 {
     const int borderSize = 1;
-    if (id.x >= textureSize - borderSize || id.y >= textureSize - borderSize || id.z >= textureSize - borderSize)
-    {
+    if (any(id >= int3(textureSize) - borderSize)) {
         return;
     }
     if (id.x <= borderSize || id.y <= borderSize || id.z <= borderSize)
@@ -68,12 +67,13 @@ void CSMain(int3 id : SV_DispatchThreadID)
     
     if (types[id] != typeToModify) return;
 
-    int3 offset = id - brushCenter;
-    int sqrDst = dot(offset, offset);
+    // Distance in brush space: 0 at the brush center, 1 on its surface
+    float3 offset = float3(id - brushCenter) / float3(brushRadius);
+    float dst = length(offset);
 
-    if (sqrDst > brushRadius * brushRadius) return;
-    float dst = sqrt(sqrDst);
-    float brushWeight = 1 - smoothstep(brushRadius * 0.7, brushRadius, dst);
+    if (dst > 1) return;
+
+    float brushWeight = 1 - smoothstep(0.7, 1, dst);
     float valueToApply = weight * deltaTime * brushWeight;
     float oldValue = points[id];
     float newValue = clamp(oldValue + valueToApply, -1, 1);
