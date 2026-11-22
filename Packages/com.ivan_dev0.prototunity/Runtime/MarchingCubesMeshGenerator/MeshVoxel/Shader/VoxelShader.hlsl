@@ -83,10 +83,10 @@ bool ShowOnlyCave(uint3 coord)
 {
     // Keep the shadow caster untouched, so light does not pass through the hidden voxels
     #if !defined(SHADERPASS) || !defined(SHADERPASS_SHADOWCASTER) || SHADERPASS != SHADERPASS_SHADOWCASTER
-    return showOnlyCaves > 0.5 && !IsCaveVoxel(coord);
-    #else
-    return false;
+    // "branch" prevents the early evaluation of `IsCaveVoxel`
+    [branch] if (showOnlyCaves > 0.5) return !IsCaveVoxel(coord);
     #endif
+    return false;
 }
 
 void ShowOnlyCave_float(uint instanceId, float3 positionWS, out float3 voxelPosition)
