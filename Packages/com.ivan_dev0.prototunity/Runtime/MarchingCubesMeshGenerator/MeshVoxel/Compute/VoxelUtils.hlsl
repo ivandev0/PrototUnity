@@ -1,3 +1,5 @@
+#include "TexturePointTypes.hlsl"
+
 struct Voxel
 {
     uint3 id;
@@ -6,9 +8,6 @@ struct Voxel
 Texture3D<float> points;
 uint3 numPointsPerAxis;
 
-#define AIR 0
-#define GROUND 1
-#define WATER 2
 Texture3D<int> types;
 int typeToRender;
 

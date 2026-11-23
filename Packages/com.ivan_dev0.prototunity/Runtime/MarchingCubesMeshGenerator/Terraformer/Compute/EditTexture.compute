@@ -1,5 +1,7 @@
 #pragma kernel CSMain
 
+#include "Packages/com.ivan_dev0.prototunity/Runtime/MarchingCubesMeshGenerator/MeshVoxel/Compute/TexturePointTypes.hlsl"
+
 struct Modification
 {
     float3 position;
@@ -8,7 +10,7 @@ struct Modification
 };
 
 RWTexture3D<float> points;
-Texture3D<uint> types;
+RWTexture3D<uint> types;
 RWTexture3D<uint> dugArea; // 1 - the point was solid and became empty because of digging, 0 - otherwise
 AppendStructuredBuffer<Modification> modifiedCells;
 uint3 textureSize;
@@ -65,7 +67,7 @@ void CSMain(int3 id : SV_DispatchThreadID)
         return;
     }
     
-    if (types[id] != typeToModify) return;
+    if (types[id] != typeToModify && types[id] != AIR) return;
 
     // Distance in brush space: 0 at the brush center, 1 on its surface
     float3 offset = float3(id - brushCenter) / float3(brushRadius);
@@ -80,8 +82,16 @@ void CSMain(int3 id : SV_DispatchThreadID)
     
     // If the terraform pass the 0 threshold then round it to the closest end.
     // This way terraform feels the same when digging (from 1 to 0) or filling (from -1 to 0)
-    if (oldValue <= 0 && newValue > 0) newValue = 1;
-    if (oldValue >= 0 && newValue < 0) newValue = -1;
+    if (oldValue <= 0 && newValue > 0)
+    {
+        newValue = 1;
+        types[id] = typeToModify;
+    }
+    if (oldValue >= 0 && newValue < 0)
+    {
+        newValue = -1;
+        types[id] = AIR;
+    }
     
     fillDugTexture(id, oldValue, newValue);
     setModification(id, oldValue, newValue);
