@@ -12,6 +12,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		[SerializeField] private Mesh voxelMesh;
 		[SerializeField] private bool differentHeight;
 		[SerializeField] private ColorProvider colorProvider;
+		[SerializeField] private ShadowCastingMode shadowCastingMode = ShadowCastingMode.On;
 		
 		private struct Voxel {
 			private Vector3Int id;
@@ -116,7 +117,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			propertyBlock.SetMatrix(objectToWorldID, Matrix4x4.TRS(transform.position, Quaternion.identity, Scale));
 			var rp = new RenderParams(voxelMaterial) {
 				worldBounds = new Bounds(Vector3.zero, BoundSize * 1.1f),
-				shadowCastingMode = ShadowCastingMode.On,
+				shadowCastingMode = shadowCastingMode,
 				receiveShadows = true,
 				matProps = propertyBlock
 			};
