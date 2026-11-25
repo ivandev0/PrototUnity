@@ -18,12 +18,15 @@ bool isInsideMesh(uint3 position)
         {
             for (int k = -1; k < 2; ++k)
             {
+                int type = types[position + int3(i, j, k)];
                 // Outside the texture is empty space, so voxels on the border stay visible.
-                if (i + position.x < 0 || position.x + i >= numPointsPerAxis.x) return false;
-                if (j + position.y < 0 || position.y + j >= numPointsPerAxis.y) return false;
-                if (k + position.z < 0 || position.z + k >= numPointsPerAxis.z) return false;
+                // But only if it is GROUND type.
+                if (i + position.x < 0 || position.x + i >= numPointsPerAxis.x) return type != GROUND;
+                if (j + position.y < 0 || position.y + j >= numPointsPerAxis.y) return type != GROUND;
+                if (k + position.z < 0 || position.z + k >= numPointsPerAxis.z) return type != GROUND;
 
-                if (types[position + int3(i, j, k)] != typeToRender)
+                // If voxel touches AIR, then we render it
+                if (type == AIR)
                 {
                     return false;
                 }
