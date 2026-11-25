@@ -124,6 +124,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 		protected override void ReleaseBuffers() {
 			voxelCountBuffer?.Release();
 			voxelsBuffer?.Release();
+			Destroy(colorTexture);
 		}
 	}
 }

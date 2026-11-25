@@ -127,6 +127,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		protected override void ReleaseBuffers() {
 			voxelsBuffer?.Release();
 			drawArgsBuffer?.Release();
+			Destroy(colorTexture);
+			Destroy(heightTexture);
 		}
 	}
 }

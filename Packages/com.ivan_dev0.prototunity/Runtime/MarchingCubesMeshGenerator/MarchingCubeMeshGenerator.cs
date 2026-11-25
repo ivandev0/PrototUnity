@@ -2,7 +2,6 @@ using System;
 using System.Runtime.InteropServices;
 using PrototUnity.PointsGenerators;
 using PrototUnity.Utils;
-using Unity.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering;
@@ -17,6 +16,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		
 		private ComputeBuffer trianglesBuffer;
 		private ComputeBuffer triCountBuffer;
+		private Mesh mesh;
 		
 		private Vector3 BoundSize => pointsGenerator.BoundSize;
 		private Vector3Int NumPointsPerAxis => pointsGenerator.NumPointsPerAxis;
@@ -97,6 +97,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			GenerateTriangles();
 			var newMesh = useAsync ? await GenerateMarchingMeshAsync() : GenerateMarchingMesh();
 			MeshChangedEvent.Invoke(newMesh);
+			
+			if (mesh != null) Destroy(mesh);
+			mesh = newMesh;
 
 			var isOutdated = generationState == GenerationState.GeneratingOutdated;
 			generationState = GenerationState.Idle;
@@ -174,6 +177,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private void ReleaseBuffers() {
 			triCountBuffer.Release();
 			trianglesBuffer.Release();
+			if (mesh != null) Destroy(mesh);
 		}
 	}
 }
