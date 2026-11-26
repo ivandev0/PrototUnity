@@ -31,7 +31,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		[NonSerialized] public RenderTexture dugBuffer;
 		[NonSerialized] public ComputeBuffer modifiedCellsBuffer;
 
-		private bool wasInitialized;
+		public bool WasInitialized { get; private set; }
 		
 		private static readonly int pointsID = Shader.PropertyToID("points");
 		private static readonly int typesID = Shader.PropertyToID("types");
@@ -49,12 +49,12 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		public void Generate() {
-			if (wasInitialized) {
+			if (WasInitialized) {
 				Debug.LogError($"{this.name} was already initialized!");
 				return;
 			}
 
-			wasInitialized = true;
+			WasInitialized = true;
 			pointsBuffer = TextureUtils.CreateClearTexture(
 				NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z, GraphicsFormat.R32_SFloat, "PointsTexture3D"
 			);
