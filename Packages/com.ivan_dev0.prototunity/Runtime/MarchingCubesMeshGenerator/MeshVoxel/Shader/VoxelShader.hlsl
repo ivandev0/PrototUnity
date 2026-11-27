@@ -2,9 +2,8 @@
 #define VOXELS
 
 #include "Packages/com.ivan_dev0.prototunity/Runtime/CutThrough/Shader/CutThrough.hlsl"
-#include "Packages/com.ivan_dev0.prototunity/Runtime/MarchingCubesMeshGenerator/MeshVoxel/Compute/VoxelUtils.hlsl"
+#include "Packages/com.ivan_dev0.prototunity/Runtime/MarchingCubesMeshGenerator/MeshVoxel/Compute/ImmutableVoxelBuffer.hlsl"
 
-StructuredBuffer<Voxel> voxels;
 Texture3D colors;
 Texture2D<float> heights;
 

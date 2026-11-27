@@ -808,7 +808,7 @@
     "m_ObjectId": "7652efc0aefa4773a9accea0f99fcb68",
     "m_Title": "Cave filter",
     "m_Position": {
-        "x": -384.0,
+        "x": -383.9998779296875,
         "y": 66.0
     }
 }
@@ -835,8 +835,8 @@
     "m_ObjectId": "78ea050770324308a40bda90bbf0bfb1",
     "m_Title": "Hide face inside the volume",
     "m_Position": {
-        "x": -1064.0001220703125,
-        "y": 26.999984741210939
+        "x": -1064.0,
+        "y": 27.0
     }
 }
 
@@ -962,8 +962,8 @@
     "m_ObjectId": "99554be6a8a049dbabf3082be3d3cb3d",
     "m_Title": "Get position of a vertex",
     "m_Position": {
-        "x": -1745.5001220703125,
-        "y": -31.000015258789064
+        "x": -1745.5,
+        "y": -30.999996185302736
     }
 }
 
