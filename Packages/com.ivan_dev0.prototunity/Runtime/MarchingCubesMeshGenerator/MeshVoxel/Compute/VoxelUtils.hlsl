@@ -1,3 +1,6 @@
+#ifndef VOXEL_UTILS
+#define VOXEL_UTILS
+
 #include "TexturePointTypes.hlsl"
 
 struct Voxel
@@ -25,3 +28,5 @@ int getVoxelType(Voxel voxel)
 {
     return types[voxel.id]; 
 }
+
+#endif
