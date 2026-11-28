@@ -9,6 +9,7 @@ using UnityEngine.Experimental.Rendering;
 namespace PrototUnity.MarchingCubesMeshGenerator {
 	public class PointsGenerator : MonoBehaviour {
 		[SerializeField] private AbstractTextureGenerator[] textureGenerators;
+		[SerializeField] private AbstractTextureUpdater[] textureUpdaters;
 		[SerializeField] private Vector3Int numPointsPerAxis;
 		[SerializeField] private Vector3 boundSize = Vector3.one;
 		
@@ -104,6 +105,15 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			ComputeHelper.Dispatch(editShader, textureSize.x, textureSize.y, textureSize.z);
 		
 			PointsGeneratedEvent.Invoke(type);
+		}
+
+		private void Update() {
+			if (!WasInitialized) return;
+			if (textureUpdaters == null) return;
+			foreach (var textureUpdater in textureUpdaters) {
+				textureUpdater.UpdateTexture(pointsBuffer, pointsTypeBuffer); 
+				PointsGeneratedEvent.Invoke(textureUpdater.PointType);
+			}
 		}
 		
 		private static Vector3Int GetTexturePosition(Vector3 worldPosition, Vector3Int textureSize, Vector3 cubeSize) {
