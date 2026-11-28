@@ -308,6 +308,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PrototUnity::PrototUnity.Simulations.VoxelSimulations.WaterVoxelSimulations
   pointType: 2
   simulationShader: {fileID: 7200000, guid: fec25daba54f4794a905c2cb510ab624, type: 3}
+  fillSpeed: 2
 --- !u!1 &744395678
 GameObject:
   m_ObjectHideFlags: 0
@@ -639,7 +640,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 1
   terraformWeight: 1
-  terraformRadius: 0.3
+  terraformRadius: 2
 --- !u!4 &2124394555
 Transform:
   m_ObjectHideFlags: 0

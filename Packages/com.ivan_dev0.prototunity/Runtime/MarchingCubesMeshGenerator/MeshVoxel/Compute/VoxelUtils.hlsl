@@ -26,7 +26,13 @@ uint voxelIdToIndex(Voxel voxel)
 
 int getVoxelType(Voxel voxel)
 {
-    return types[voxel.id]; 
+    return types[voxel.id];
+}
+
+float getVoxelScale(uint3 coord)
+{
+    // A WATER voxel has the scale of its amount of water. A voxel of other types has the scale 1.
+    return types[coord] == WATER ? clamp(points[coord], 0, 1) : 1;
 }
 
 #endif

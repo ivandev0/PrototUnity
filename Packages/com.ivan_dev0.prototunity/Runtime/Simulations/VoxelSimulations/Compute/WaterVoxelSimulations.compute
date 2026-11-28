@@ -3,10 +3,42 @@
 #include "Packages/com.ivan_dev0.prototunity/Runtime/MarchingCubesMeshGenerator/MeshVoxel/Compute/TexturePointTypes.hlsl"
 
 RWTexture3D<float> points;
+RWTexture3D<uint> types;
 uint3 numPointsPerAxis;
+float deltaTime;
+float fillSpeed; // Amount of water that a point gets in one second
 
-Texture3D<int> types;
+static const float flowThreshold = 0.5;
 
+// Water doesn't flow up. So water comes to a point only from the point above and from the side neighbours.
+static const int3 sourceOffsets[5] = {
+    int3(0, 1, 0),
+    int3(1, 0, 0),
+    int3(-1, 0, 0),
+    int3(0, 0, 1),
+    int3(0, 0, -1)
+};
+
+bool hasWaterSource(int3 id)
+{
+    [unroll]
+    for (int i = 0; i < 5; ++i)
+    {
+        int3 source = id + sourceOffsets[i];
+        if (any(source < 0) || any(source >= int3(numPointsPerAxis))) continue;
+        if (types[source] == WATER && points[source] > flowThreshold) return true;
+    }
+    return false;
+}
+
+/**
+ * Rules of this simulation
+ * 1. Water flows in the neighboring cells.
+ * 2. Water can't flow up. Only side and down.
+ * 3. Water can occupy only AIR space.
+ * 4. Water "flows" and fill the point texture from 0 to 1 every `deltaTime` seconds.
+ * 5. Water can flow to neighbors only if it's value is more than `flowThreshold`.
+ */
 [numthreads(8,8,8)]
 void CSMain(uint3 id : SV_DispatchThreadID)
 {
@@ -14,11 +46,17 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     {
         return;
     }
-    
+
+    if (types[id] == AIR && hasWaterSource(id))
+    {
+        types[id] = WATER;
+        points[id] = 0;
+    }
+
     if (types[id] != WATER)
     {
         return;
     }
-    
-    // TODO simulate
+
+    points[id] = min(points[id] + fillSpeed * deltaTime, 1);
 }

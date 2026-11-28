@@ -35,6 +35,12 @@ bool isInsideMesh(uint3 position)
                 {
                     return false;
                 }
+
+                // A scaled down voxel doesn't cover its neighbours
+                if (getVoxelScale(position + int3(i, j, k)) < 1)
+                {
+                    return false;
+                }
             }
         }
     }
