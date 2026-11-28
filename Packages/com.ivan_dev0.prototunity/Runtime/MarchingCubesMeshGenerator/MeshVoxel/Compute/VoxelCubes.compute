@@ -3,6 +3,8 @@
 #include "Packages/com.ivan_dev0.prototunity/Runtime/MarchingCubesMeshGenerator/MeshVoxel/Compute/VoxelUtils.hlsl"
 
 AppendStructuredBuffer<Voxel> voxels;
+Texture3D<uint> dugArea; // 1 - the point was dug, 0 - otherwise
+bool showOnlyCaves; // true - only the walls of caves are rendered
 
 float sampleDensity(uint3 coord)
 {
@@ -48,6 +50,24 @@ bool isInsideMesh(uint3 position)
     return true;
 }
 
+// The voxel is a wall of a cave if at least one of its neighbours was dug
+bool isCaveVoxel(uint3 coord)
+{
+    for (int i = -1; i <= 1; ++i)
+    {
+        for (int j = -1; j <= 1; ++j)
+        {
+            for (int k = -1; k <= 1; ++k)
+            {
+                int3 neighbor = coord + int3(i, j, k);
+                if (any(neighbor < 0) || any(neighbor >= int3(numPointsPerAxis))) continue;
+                if (dugArea[neighbor] != 0) return true;
+            }
+        }
+    }
+    return false;
+}
+
 [numthreads(8,8,8)]
 void CSMain(uint3 id : SV_DispatchThreadID)
 {
@@ -65,6 +85,13 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     if (density <= 0) return;
     
     if (isInsideMesh(id)) return;
+
+    // When only caves must be shown (for example, the target is underground), skip all voxels except the walls of caves.
+    // HLSL doesn't short-circuit `&&`, so "branch" prevents the evaluation of `isCaveVoxel` when the flag is false.
+    [branch] if (showOnlyCaves)
+    {
+        if (!isCaveVoxel(id)) return;
+    }
 
     Voxel voxel;
     voxel.id = id;

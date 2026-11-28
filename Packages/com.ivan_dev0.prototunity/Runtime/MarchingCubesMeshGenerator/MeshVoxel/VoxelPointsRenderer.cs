@@ -28,6 +28,19 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		public Vector3 Scale => VectorUtils.Divide(BoundSize, NumPointsPerAxis);
 		public event UnityAction<PointsGenerator.Modification[]> VoxelsModifiedEvent = delegate { }; 
 
+		// If true, only the walls of caves are rendered
+		private bool showOnlyCaves;
+		public bool ShowOnlyCaves {
+			get => showOnlyCaves;
+			set {
+				if (showOnlyCaves == value) return;
+				showOnlyCaves = value;
+				// A disabled renderer generates the voxels again in `OnEnable`
+				if (!isActiveAndEnabled || !pointsGenerator.WasInitialized) return;
+				GenerateVoxels();
+			}
+		}
+
 		private static readonly int voxelsID = Shader.PropertyToID("voxels");
 		private static readonly int numPointsPerAxisID = Shader.PropertyToID("numPointsPerAxis");
 		private static readonly int objectToWorldID = Shader.PropertyToID("_ObjectToWorld");
@@ -81,9 +94,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		private void InitTextures() {
 			voxelShader.SetTexture(0, pointsID, pointsGenerator.pointsBuffer);
 			voxelShader.SetTexture(0, typesID, pointsGenerator.pointsTypeBuffer);
+			voxelShader.SetTexture(0, dugAreaID, pointsGenerator.dugBuffer);
 			propertyBlock.SetTexture(pointsID, pointsGenerator.pointsBuffer);
 			propertyBlock.SetTexture(typesID, pointsGenerator.pointsTypeBuffer);
-			propertyBlock.SetTexture(dugAreaID, pointsGenerator.dugBuffer);
 		}
 
 		private void GenerateVoxels() {
@@ -91,6 +104,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			voxelShader.SetBuffer(0, voxelsID, voxelsBuffer);
 			voxelShader.SetInts(numPointsPerAxisID, NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z);
 			voxelShader.SetInt(typeToRenderID, (int) pointTypeToRender);
+			voxelShader.SetBool(showOnlyCavesID, showOnlyCaves);
 			
 			ComputeHelper.Dispatch(voxelShader, NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z);
 			// `CopyCount` fills `instanceCount`. Happens on GPU

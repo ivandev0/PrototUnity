@@ -12,6 +12,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		protected static readonly int pointsID = Shader.PropertyToID("points");
 		protected static readonly int typesID = Shader.PropertyToID("types");
 		protected static readonly int dugAreaID = Shader.PropertyToID("dugArea");
+		protected static readonly int showOnlyCavesID = Shader.PropertyToID("showOnlyCaves");
 		protected static readonly int typeToRenderID = Shader.PropertyToID("typeToRender");
 		
 		protected virtual void BeforePointGeneration() {}

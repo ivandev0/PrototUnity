@@ -56,44 +56,4 @@ void GetColor_float(uint instanceID, out float4 color)
     color = colors[coord];
 }
 
-// --- CAVE logic ---
-
-Texture3D<uint> dugArea; // 1 - the point was dug, 0 - otherwise
-float showOnlyCaves;
-
-// The voxel is a wall of a cave if at least one of its neighbours was dug
-bool IsCaveVoxel(uint3 coord)
-{
-    for (int i = -1; i <= 1; ++i)
-    {
-        for (int j = -1; j <= 1; ++j)
-        {
-            for (int k = -1; k <= 1; ++k)
-            {
-                int3 neighbor = coord + int3(i, j, k);
-                if (any(neighbor < 0) || any(neighbor >= numPointsPerAxis)) continue;
-                if (dugArea[neighbor] != 0) return true;
-            }
-        }
-    }
-    return false;
-}
-
-// When only caves must be shown (e.g. the target is underground) hide all voxels except the walls of caves
-bool ShowOnlyCave(uint3 coord)
-{
-    // Keep the shadow caster untouched, so light does not pass through the hidden voxels
-    #if !defined(SHADERPASS) || !defined(SHADERPASS_SHADOWCASTER) || SHADERPASS != SHADERPASS_SHADOWCASTER
-    // "branch" prevents the early evaluation of `IsCaveVoxel`
-    [branch] if (showOnlyCaves > 0.5) return !IsCaveVoxel(coord);
-    #endif
-    return false;
-}
-
-void ShowOnlyCave_float(uint instanceId, float3 positionWS, out float3 voxelPosition)
-{
-    uint3 coord = IdToCoord(instanceId);
-    voxelPosition = ShowOnlyCave(coord) ? float3(0, 0, 0) : positionWS;
-}
-
 #endif // VOXELS

@@ -4,10 +4,8 @@ using UnityEngine;
 namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 	public class CaveView : MonoBehaviour {
 		[SerializeField] private TargetHiddenNotifier notifier;
-		[Tooltip("Material of the voxels")]
-		[SerializeField] private Material material;
-
-		private static readonly int showOnlyCavesID = Shader.PropertyToID("showOnlyCaves");
+		[Tooltip("Renderer of the voxels that contain the caves")]
+		[SerializeField] private VoxelPointsRenderer voxelRenderer;
 
 		private void OnEnable() {
 			notifier.TargetBecomeHiddenEvent += OnTargetChangeVisibility;
@@ -15,15 +13,11 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 
 		private void OnDisable() {
 			notifier.TargetBecomeHiddenEvent -= OnTargetChangeVisibility;
-			SetShowOnlyCaves(false);
+			if (voxelRenderer != null) voxelRenderer.ShowOnlyCaves = false;
 		}
 
 		private void OnTargetChangeVisibility(bool hidden) {
-			SetShowOnlyCaves(hidden);
-		}
-		
-		private void SetShowOnlyCaves(bool showOnlyCaves) {
-			material.SetFloat(showOnlyCavesID, showOnlyCaves ? 1 : 0);
+			voxelRenderer.ShowOnlyCaves = hidden;
 		}
 	}
 }

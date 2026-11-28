@@ -79,6 +79,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 		private void InitTextures() {
 			voxelShader.SetTexture(0, pointsID, pointsGenerator.pointsBuffer);
 			voxelShader.SetTexture(0, typesID, pointsGenerator.pointsTypeBuffer);
+			voxelShader.SetTexture(0, dugAreaID, pointsGenerator.dugBuffer);
 		}
 
 		private void GenerateVoxels() {
@@ -87,6 +88,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.VoronoiVoxel {
 			voxelShader.SetBuffer(0, voxelsID, voxelsBuffer);
 			voxelShader.SetInts(numPointsPerAxisID, numVoxels.x, numVoxels.y, numVoxels.z);
 			voxelShader.SetInt(typeToRenderID, (int) pointTypeToRender);
+			voxelShader.SetBool(showOnlyCavesID, false);
 			ComputeHelper.Dispatch(voxelShader, numVoxels.x, numVoxels.y, numVoxels.z);
 		}
 
