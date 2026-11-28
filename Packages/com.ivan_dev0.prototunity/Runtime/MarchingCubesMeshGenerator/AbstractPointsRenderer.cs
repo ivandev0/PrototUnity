@@ -21,7 +21,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			BeforePointGeneration();
 			pointsGenerator.PointsGeneratedEvent += OnPointsGenerated;
 			if (pointsGenerator.WasInitialized) {
-				OnPointsGenerated();
+				OnPointsGenerated(pointTypeToRender);
 			}
 		}
 
@@ -30,7 +30,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			ReleaseBuffers();
 		}
 
-		private void OnPointsGenerated() {
+		private void OnPointsGenerated(TexturePointType pointType) {
+			if (pointType != pointTypeToRender) return;
 			AfterPointGeneration();
 		}
 

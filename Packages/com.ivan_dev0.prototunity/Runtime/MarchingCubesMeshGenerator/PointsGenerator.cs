@@ -17,7 +17,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		public Vector3 BoundSize => boundSize;
 		public Vector3Int NumPointsPerAxis => numPointsPerAxis;
 		
-		public event UnityAction PointsGeneratedEvent = delegate { };
+		public event UnityAction<TexturePointType> PointsGeneratedEvent = delegate { };
 		
 		public struct Modification {
 			public readonly Vector3 position;
@@ -62,10 +62,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 				NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z, GraphicsFormat.R8_UInt, "PointsTypeTexture3D"
 			);
 			
-			foreach (var textureGenerator in textureGenerators) { 
-				textureGenerator.GenerateTexture(pointsBuffer, pointsTypeBuffer);
-			}
-			
 			dugBuffer = TextureUtils.CreateClearTexture(
 				pointsBuffer.width, pointsBuffer.height, pointsBuffer.volumeDepth, GraphicsFormat.R8_UInt, "DugTexture3D"
 			);
@@ -78,7 +74,16 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 
 			modifiedCellsBuffer = new ComputeBuffer(numVoxels, Marshal.SizeOf<Modification>(), ComputeBufferType.Append);
 			editShader.SetBuffer(0, modifiedCellsID, modifiedCellsBuffer);
-			PointsGeneratedEvent.Invoke();
+			
+			foreach (var textureGenerator in textureGenerators) { 
+				textureGenerator.GenerateTexture(pointsBuffer, pointsTypeBuffer); 
+			}
+			
+			// A renderer of one type depends on the other types (for example, water covers the ground).
+			// So the events start only after all textures are generated.
+			foreach (var textureGenerator in textureGenerators) {
+				PointsGeneratedEvent.Invoke(textureGenerator.PointType);
+			}
 		}
 		
 		public void Terraform(Vector3 point, TexturePointType type, float terraformWeight, float terraformRadius) {
@@ -98,7 +103,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			
 			ComputeHelper.Dispatch(editShader, textureSize.x, textureSize.y, textureSize.z);
 		
-			PointsGeneratedEvent.Invoke();
+			PointsGeneratedEvent.Invoke(type);
 		}
 		
 		private static Vector3Int GetTexturePosition(Vector3 worldPosition, Vector3Int textureSize, Vector3 cubeSize) {
@@ -143,7 +148,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			dugBuffer.Release();
 			pointsBuffer = saveData.GetPoints();
 			dugBuffer = saveData.GetDug();
-			PointsGeneratedEvent.Invoke();
+			foreach (TexturePointType type in Enum.GetValues(typeof(TexturePointType))) {
+				PointsGeneratedEvent.Invoke(type);
+			}
 		}
 	}
 }

@@ -7,6 +7,7 @@ namespace PrototUnity.PointsGenerators {
 	
 	public abstract class AbstractTextureGenerator : MonoBehaviour {
 		[SerializeField] protected TexturePointType pointType = TexturePointType.Ground;
+		public TexturePointType PointType => pointType;
 		
 		protected static readonly int pointsID = Shader.PropertyToID("points");
 		protected static readonly int typesID = Shader.PropertyToID("types");

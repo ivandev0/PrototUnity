@@ -65,7 +65,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			ReleaseBuffers();
 		}
 
-		private void OnPointsGenerated() {
+		private void OnPointsGenerated(TexturePointType texturePointType) {
+			if (pointType != texturePointType) return;
 			if (!this || !isActiveAndEnabled) return;
 			switch (generationState) {
 				case GenerationState.Idle: 
@@ -104,7 +105,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			var isOutdated = generationState == GenerationState.GeneratingOutdated;
 			generationState = GenerationState.Idle;
 			if (isOutdated) {
-				OnPointsGenerated();
+				OnPointsGenerated(pointType);
 			}
 		}
 
