@@ -23,9 +23,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private void OnEnable() {
 			BeforePointGeneration();
 			pointsGenerator.PointsGeneratedEvent += OnPointsGenerated;
-			if (pointsGenerator.WasInitialized) {
-				AfterPointGeneration();
-			}
 		}
 
 		private void OnDisable() {

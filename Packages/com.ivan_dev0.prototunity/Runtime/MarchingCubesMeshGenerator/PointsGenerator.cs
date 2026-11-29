@@ -32,7 +32,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		[NonSerialized] public RenderTexture dugBuffer;
 		[NonSerialized] public ComputeBuffer modifiedCellsBuffer;
 
-		public bool WasInitialized { get; private set; }
+		private bool WasInitialized { get; set; }
 		
 		private static readonly int pointsID = Shader.PropertyToID("points");
 		private static readonly int typesID = Shader.PropertyToID("types");

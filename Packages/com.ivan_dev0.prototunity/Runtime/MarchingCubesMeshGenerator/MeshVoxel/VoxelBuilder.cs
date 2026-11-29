@@ -23,8 +23,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			set {
 				if (showOnlyCaves == value) return;
 				showOnlyCaves = value;
-				// A disabled renderer generates the voxels again in `OnEnable`
-				if (!isActiveAndEnabled || !pointsGenerator.WasInitialized) return;
 				GenerateVoxels();
 			}
 		}
