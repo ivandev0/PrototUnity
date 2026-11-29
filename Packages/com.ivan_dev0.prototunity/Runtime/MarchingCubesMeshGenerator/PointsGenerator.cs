@@ -112,6 +112,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			if (textureUpdaters == null) return;
 			foreach (var textureUpdater in textureUpdaters) {
 				textureUpdater.UpdateTexture(pointsBuffer, pointsTypeBuffer); 
+			}
+			
+			foreach (var textureUpdater in textureUpdaters) {
 				PointsGeneratedEvent.Invoke(textureUpdater.PointType);
 			}
 		}
