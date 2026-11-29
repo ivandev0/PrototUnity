@@ -41,10 +41,12 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 			voxelsBuffer = new ComputeBuffer(numVoxels, Marshal.SizeOf(typeof(Voxel)), ComputeBufferType.Append);
 		}
 
-		protected override void AfterPointGeneration() {
+		protected override void AfterPointGeneration(PointsGenerator.GenerationType generationType) {
 			InitTextures();
 			GenerateVoxels();
-			GenerateModifiedVoxels();
+			if (generationType == PointsGenerator.GenerationType.Terraform) {
+				GenerateModifiedVoxels();
+			}
 		}
 
 		private void InitTextures() {

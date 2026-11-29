@@ -65,13 +65,13 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			ReleaseBuffers();
 		}
 
-		private void OnPointsGenerated(TexturePointType texturePointType) {
+		private void OnPointsGenerated(TexturePointType texturePointType, PointsGenerator.GenerationType generationType) {
 			if (pointType != texturePointType) return;
 			if (!this || !isActiveAndEnabled) return;
 			switch (generationState) {
 				case GenerationState.Idle: 
 					generationState = GenerationState.Generating;
-					GenerateMesh(pointsGenerator.pointsBuffer, pointsGenerator.pointsTypeBuffer);
+					GenerateMesh(pointsGenerator.pointsBuffer, pointsGenerator.pointsTypeBuffer, generationType);
 					break;
 				case GenerationState.Generating:
 					// We are in generation process. Queue regeneration when finished.
@@ -93,7 +93,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			triCountBuffer = new ComputeBuffer(1, sizeof(int), ComputeBufferType.Raw);
 		}
 
-		private async void GenerateMesh(RenderTexture pointsBuffer, RenderTexture types) {
+		private async void GenerateMesh(RenderTexture pointsBuffer, RenderTexture types, PointsGenerator.GenerationType generationType) {
 			InitTextures(pointsBuffer, types);
 			GenerateTriangles();
 			var newMesh = useAsync ? await GenerateMarchingMeshAsync() : GenerateMarchingMesh();
@@ -105,7 +105,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			var isOutdated = generationState == GenerationState.GeneratingOutdated;
 			generationState = GenerationState.Idle;
 			if (isOutdated) {
-				OnPointsGenerated(pointType);
+				OnPointsGenerated(pointType, generationType);
 			}
 		}
 

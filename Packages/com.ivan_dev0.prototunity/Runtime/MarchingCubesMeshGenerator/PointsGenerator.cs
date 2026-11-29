@@ -18,7 +18,14 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		public Vector3 BoundSize => boundSize;
 		public Vector3Int NumPointsPerAxis => numPointsPerAxis;
 		
-		public event UnityAction<TexturePointType> PointsGeneratedEvent = delegate { };
+		public enum GenerationType {
+			Generate, // The first generation of all points
+			Terraform, // The user edited points with a brush
+			Update, // A texture updater changed points, for example, a simulation
+			Load, // The points came from a saved state
+		}
+		
+		public event UnityAction<TexturePointType, GenerationType> PointsGeneratedEvent = delegate { };
 		
 		public struct Modification {
 			public readonly Vector3 position;
@@ -83,7 +90,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			// A renderer of one type depends on the other types (for example, water covers the ground).
 			// So the events start only after all textures are generated.
 			foreach (var textureGenerator in textureGenerators) {
-				PointsGeneratedEvent.Invoke(textureGenerator.PointType);
+				PointsGeneratedEvent.Invoke(textureGenerator.PointType, GenerationType.Generate);
 			}
 		}
 		
@@ -102,7 +109,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			
 			ComputeHelper.Dispatch(editShader, textureSize.x, textureSize.y, textureSize.z);
 		
-			PointsGeneratedEvent.Invoke(type);
+			PointsGeneratedEvent.Invoke(type, GenerationType.Terraform);
 			modifiedCellsBuffer.SetCounterValue(0);
 		}
 
@@ -114,7 +121,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			}
 			
 			foreach (var textureUpdater in textureUpdaters) {
-				PointsGeneratedEvent.Invoke(textureUpdater.PointType);
+				PointsGeneratedEvent.Invoke(textureUpdater.PointType, GenerationType.Update);
 			}
 		}
 		
@@ -161,7 +168,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			pointsBuffer = saveData.GetPoints();
 			dugBuffer = saveData.GetDug();
 			foreach (TexturePointType type in Enum.GetValues(typeof(TexturePointType))) {
-				PointsGeneratedEvent.Invoke(type);
+				PointsGeneratedEvent.Invoke(type, GenerationType.Load);
 			}
 		}
 	}

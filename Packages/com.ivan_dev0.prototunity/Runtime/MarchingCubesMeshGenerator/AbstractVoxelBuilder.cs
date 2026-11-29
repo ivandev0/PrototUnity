@@ -18,7 +18,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		public event UnityAction<ComputeBuffer, TexturePointType> VoxelsBuiltEvent = delegate { }; 
 		
 		protected virtual void BeforePointGeneration() {}
-		protected virtual void AfterPointGeneration() {}
+		protected virtual void AfterPointGeneration(PointsGenerator.GenerationType generationType) {}
 		
 		private void OnEnable() {
 			BeforePointGeneration();
@@ -30,8 +30,8 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			ReleaseBuffers();
 		}
 
-		private void OnPointsGenerated(TexturePointType pointType) {
-			AfterPointGeneration();
+		private void OnPointsGenerated(TexturePointType pointType, PointsGenerator.GenerationType generationType) {
+			AfterPointGeneration(generationType);
 		}
 
 		protected void OnVoxelsBuilt(ComputeBuffer buffer) {
