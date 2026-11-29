@@ -266,6 +266,7 @@ GameObject:
   m_Component:
   - component: {fileID: 249073861}
   - component: {fileID: 249073856}
+  - component: {fileID: 249073863}
   - component: {fileID: 249073854}
   - component: {fileID: 249073862}
   m_Layer: 0
@@ -288,8 +289,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SebLague.MarchingCubes.GenerateMesh
   pointsGenerator: {fileID: 2120854194}
+  voxelBuilder: {fileID: 249073863}
   pointTypeToRender: 2
-  voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
   voxelMaterial: {fileID: 2100000, guid: 49b07f05b64bd497dbc1d11b987f794f, type: 2}
   voxelMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
   differentHeight: 0
@@ -338,6 +339,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.PointsGenerators.Utils.WaterColorProvider
   seed: 0
+--- !u!114 &249073863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249073851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32c7dbf057540bab9782a02e1bc7f1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MeshVoxel.VoxelBuilder
+  pointsGenerator: {fileID: 2120854194}
+  pointTypeToRender: 2
+  voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
 --- !u!1 &744395678
 GameObject:
   m_ObjectHideFlags: 0
@@ -510,6 +526,7 @@ GameObject:
   - component: {fileID: 2120854189}
   - component: {fileID: 2120854194}
   - component: {fileID: 2120854193}
+  - component: {fileID: 2120854197}
   - component: {fileID: 2120854188}
   - component: {fileID: 2120854195}
   m_Layer: 0
@@ -532,8 +549,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SebLague.MarchingCubes.GenerateMesh
   pointsGenerator: {fileID: 2120854194}
+  voxelBuilder: {fileID: 2120854197}
   pointTypeToRender: 1
-  voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
   voxelMaterial: {fileID: 2100000, guid: c5d98cb266a3242bcb2383d499e65a4b, type: 2}
   voxelMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
   differentHeight: 0
@@ -599,6 +616,7 @@ MonoBehaviour:
   textureGenerators:
   - {fileID: 2120854189}
   - {fileID: 249073856}
+  textureUpdaters: []
   numPointsPerAxis: {x: 100, y: 100, z: 100}
   boundSize: {x: 5, y: 5, z: 5}
   editShader: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
@@ -628,6 +646,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.PointsGenerators.Utils.SandColorProvider
   seed: 0
+--- !u!114 &2120854197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120854184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32c7dbf057540bab9782a02e1bc7f1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MeshVoxel.VoxelBuilder
+  pointsGenerator: {fileID: 2120854194}
+  pointTypeToRender: 1
+  voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

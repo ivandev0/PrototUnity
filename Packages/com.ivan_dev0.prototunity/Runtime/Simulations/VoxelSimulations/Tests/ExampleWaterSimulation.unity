@@ -221,6 +221,7 @@ GameObject:
   m_Component:
   - component: {fileID: 249073861}
   - component: {fileID: 249073856}
+  - component: {fileID: 249073864}
   - component: {fileID: 249073854}
   - component: {fileID: 249073862}
   - component: {fileID: 249073863}
@@ -244,8 +245,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SebLague.MarchingCubes.GenerateMesh
   pointsGenerator: {fileID: 2120854194}
+  voxelBuilder: {fileID: 249073864}
   pointTypeToRender: 2
-  voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
   voxelMaterial: {fileID: 2100000, guid: c5d98cb266a3242bcb2383d499e65a4b, type: 2}
   voxelMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
   differentHeight: 0
@@ -309,6 +310,21 @@ MonoBehaviour:
   pointType: 2
   simulationShader: {fileID: 7200000, guid: fec25daba54f4794a905c2cb510ab624, type: 3}
   fillSpeed: 2
+--- !u!114 &249073864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 249073851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32c7dbf057540bab9782a02e1bc7f1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MeshVoxel.VoxelBuilder
+  pointsGenerator: {fileID: 2120854194}
+  pointTypeToRender: 2
+  voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
 --- !u!1 &744395678
 GameObject:
   m_ObjectHideFlags: 0
@@ -449,6 +465,7 @@ GameObject:
   - component: {fileID: 2120854189}
   - component: {fileID: 2120854194}
   - component: {fileID: 2120854193}
+  - component: {fileID: 2120854199}
   - component: {fileID: 2120854188}
   - component: {fileID: 2120854195}
   - component: {fileID: 2120854198}
@@ -473,8 +490,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SebLague.MarchingCubes.GenerateMesh
   pointsGenerator: {fileID: 2120854194}
+  voxelBuilder: {fileID: 2120854199}
   pointTypeToRender: 1
-  voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
   voxelMaterial: {fileID: 2100000, guid: c5d98cb266a3242bcb2383d499e65a4b, type: 2}
   voxelMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
   differentHeight: 0
@@ -606,6 +623,21 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &2120854199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120854184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32c7dbf057540bab9782a02e1bc7f1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MeshVoxel.VoxelBuilder
+  pointsGenerator: {fileID: 2120854194}
+  pointTypeToRender: 1
+  voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
 --- !u!1 &2124394553
 GameObject:
   m_ObjectHideFlags: 0

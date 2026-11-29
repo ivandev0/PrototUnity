@@ -4,6 +4,7 @@ using UnityEngine;
 namespace PrototUnity.MarchingCubesMeshGenerator {
 	public abstract class AbstractPointsRenderer : MonoBehaviour {
 		[SerializeField] protected PointsGenerator pointsGenerator;
+		[SerializeField] protected AbstractVoxelBuilder voxelBuilder;
 		[SerializeField] protected TexturePointType pointTypeToRender;
 		
 		protected Vector3 BoundSize => pointsGenerator.BoundSize;
@@ -11,29 +12,24 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		
 		protected static readonly int pointsID = Shader.PropertyToID("points");
 		protected static readonly int typesID = Shader.PropertyToID("types");
-		protected static readonly int dugAreaID = Shader.PropertyToID("dugArea");
-		protected static readonly int showOnlyCavesID = Shader.PropertyToID("showOnlyCaves");
 		protected static readonly int typeToRenderID = Shader.PropertyToID("typeToRender");
 		
-		protected virtual void BeforePointGeneration() {}
-		protected virtual void AfterPointGeneration() {}
+		protected virtual void BeforeVoxelBuilt() {}
+		protected virtual void AfterVoxelBuilt(ComputeBuffer voxelsBuffer) {}
 		
 		private void OnEnable() {
-			BeforePointGeneration();
-			pointsGenerator.PointsGeneratedEvent += OnPointsGenerated;
-			if (pointsGenerator.WasInitialized) {
-				OnPointsGenerated(pointTypeToRender);
-			}
+			BeforeVoxelBuilt();
+			voxelBuilder.VoxelsBuiltEvent += OnVoxelBuilt;
 		}
 
 		private void OnDisable() {
-			pointsGenerator.PointsGeneratedEvent -= OnPointsGenerated;
+			voxelBuilder.VoxelsBuiltEvent -= OnVoxelBuilt;
 			ReleaseBuffers();
 		}
 
-		private void OnPointsGenerated(TexturePointType pointType) {
-			if (pointType != pointTypeToRender) return;
-			AfterPointGeneration();
+		private void OnVoxelBuilt(ComputeBuffer voxelsBuffer, TexturePointType pointType) {
+			if (pointTypeToRender != pointType) return;
+			AfterVoxelBuilt(voxelsBuffer);
 		}
 
 		protected abstract void ReleaseBuffers();

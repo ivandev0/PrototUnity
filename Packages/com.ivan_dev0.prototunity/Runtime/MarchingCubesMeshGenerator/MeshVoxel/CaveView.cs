@@ -5,7 +5,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 	public class CaveView : MonoBehaviour {
 		[SerializeField] private TargetHiddenNotifier notifier;
 		[Tooltip("Renderer of the voxels that contain the caves")]
-		[SerializeField] private VoxelPointsRenderer voxelRenderer;
+		[SerializeField] private VoxelBuilder voxelBuilder;
 
 		private void OnEnable() {
 			notifier.TargetBecomeHiddenEvent += OnTargetChangeVisibility;
@@ -13,11 +13,11 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 
 		private void OnDisable() {
 			notifier.TargetBecomeHiddenEvent -= OnTargetChangeVisibility;
-			if (voxelRenderer != null) voxelRenderer.ShowOnlyCaves = false;
+			if (voxelBuilder != null) voxelBuilder.ShowOnlyCaves = false;
 		}
 
 		private void OnTargetChangeVisibility(bool hidden) {
-			voxelRenderer.ShowOnlyCaves = hidden;
+			voxelBuilder.ShowOnlyCaves = hidden;
 		}
 	}
 }

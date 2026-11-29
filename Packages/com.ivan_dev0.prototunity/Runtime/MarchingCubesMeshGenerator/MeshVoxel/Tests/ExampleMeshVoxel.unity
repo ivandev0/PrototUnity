@@ -352,6 +352,7 @@ GameObject:
   - component: {fileID: 2120854194}
   - component: {fileID: 2120854193}
   - component: {fileID: 2120854196}
+  - component: {fileID: 2120854197}
   - component: {fileID: 2120854188}
   - component: {fileID: 2120854195}
   - component: {fileID: 2120854185}
@@ -397,11 +398,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SebLague.MarchingCubes.GenerateMesh
   pointsGenerator: {fileID: 2120854194}
+  voxelBuilder: {fileID: 2120854197}
   pointTypeToRender: 1
-  voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
   voxelMaterial: {fileID: 2100000, guid: c5d98cb266a3242bcb2383d499e65a4b, type: 2}
   voxelMesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
   differentHeight: 0
+  colorProvider: {fileID: 0}
+  shadowCastingMode: 1
 --- !u!114 &2120854189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -461,6 +464,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MarchingCubeMeshGenerator
   pointsGenerator: {fileID: 2120854194}
   triangleShader: {fileID: 7200000, guid: aea4dc0a28cfd453faa9de6188f01665, type: 3}
+  pointType: 1
 --- !u!114 &2120854194
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -475,6 +479,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.PointsGenerator
   textureGenerators:
   - {fileID: 2120854189}
+  textureUpdaters: []
   numPointsPerAxis: {x: 100, y: 100, z: 100}
   boundSize: {x: 5, y: 5, z: 5}
   editShader: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
@@ -504,6 +509,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MarchingCubeMeshGeneratorColliderApply
   meshGenerator: {fileID: 2120854193}
+--- !u!114 &2120854197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2120854184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a32c7dbf057540bab9782a02e1bc7f1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MeshVoxel.VoxelBuilder
+  pointsGenerator: {fileID: 2120854194}
+  pointTypeToRender: 1
+  voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
