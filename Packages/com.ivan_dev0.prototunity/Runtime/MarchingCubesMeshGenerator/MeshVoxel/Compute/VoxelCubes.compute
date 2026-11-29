@@ -83,14 +83,14 @@ void CSMain(uint3 id : SV_DispatchThreadID)
 
     float density = sampleDensity(id);
     if (density <= 0) return;
-    
-    if (isInsideMesh(id)) return;
 
-    // When only caves must be shown (for example, the target is underground), skip all voxels except the walls of caves.
-    // HLSL doesn't short-circuit `&&`, so "branch" prevents the evaluation of `isCaveVoxel` when the flag is false.
     [branch] if (showOnlyCaves)
     {
         if (!isCaveVoxel(id)) return;
+    } 
+    else
+    {
+        if (isInsideMesh(id)) return;
     }
 
     Voxel voxel;
