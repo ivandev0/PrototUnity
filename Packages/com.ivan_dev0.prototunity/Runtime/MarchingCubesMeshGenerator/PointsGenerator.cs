@@ -88,8 +88,6 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 		
 		public void Terraform(Vector3 point, TexturePointType type, float terraformWeight, float terraformRadius) {
-			modifiedCellsBuffer.SetCounterValue(0);
-			
 			var boundsSize = BoundSize;
 			var textureSize = NumPointsPerAxis;
 			var worldSizeInOnePixel = VectorUtils.Divide(boundsSize, textureSize);
@@ -105,6 +103,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			ComputeHelper.Dispatch(editShader, textureSize.x, textureSize.y, textureSize.z);
 		
 			PointsGeneratedEvent.Invoke(type);
+			modifiedCellsBuffer.SetCounterValue(0);
 		}
 
 		private void Update() {
