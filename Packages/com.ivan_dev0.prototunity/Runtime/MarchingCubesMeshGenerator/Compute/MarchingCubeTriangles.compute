@@ -1,4 +1,4 @@
-#pragma kernel CSMain
+#pragma kernel MarchingCubesTrianglesMain
 #include "Includes/MarchTables.compute"
 
 struct Triangle
@@ -48,7 +48,7 @@ bool isInside(uint3 coord)
 }
 
 [numthreads(8,8,8)]
-void CSMain(uint3 id : SV_DispatchThreadID)
+void MarchingCubesTrianglesMain(uint3 id : SV_DispatchThreadID)
 {
     // Stop one point before the end because voxel includes neighbouring points
     if (any(id >= numPointsPerAxis - 1))

@@ -5,7 +5,7 @@ MonoImporter:
   serializedVersion: 2
   defaultReferences:
   - pointsGenerator: {instanceID: 0}
-  - triangleShader: {fileID: 7200000, guid: aea4dc0a28cfd453faa9de6188f01665, type: 3}
+  - marchingCubesTriangles: {fileID: 7200000, guid: aea4dc0a28cfd453faa9de6188f01665, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

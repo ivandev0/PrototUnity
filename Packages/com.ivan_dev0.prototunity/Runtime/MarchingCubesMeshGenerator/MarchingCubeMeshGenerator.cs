@@ -9,11 +9,12 @@ using UnityEngine.Rendering;
 namespace PrototUnity.MarchingCubesMeshGenerator {
 	public class MarchingCubeMeshGenerator : MonoBehaviour {
 		[SerializeField] private PointsGenerator pointsGenerator;
-		[SerializeField] private ComputeShader triangleShader;
+		[SerializeField] private ComputeShader marchingCubesTriangles;
 		[SerializeField] private TexturePointType pointType = TexturePointType.Ground;
 		
 		public event UnityAction<Mesh> MeshChangedEvent = delegate {};
-		
+
+		private int kernel;
 		private ComputeBuffer trianglesBuffer;
 		private ComputeBuffer triCountBuffer;
 		private Mesh mesh;
@@ -84,12 +85,13 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		private void InitBuffer() {
+			kernel = marchingCubesTriangles.FindKernel("MarchingCubesTrianglesMain");
 			var numberOfCubesPerAxis = NumPointsPerAxis - Vector3Int.one;
 			var numVoxels = numberOfCubesPerAxis.x * numberOfCubesPerAxis.y * numberOfCubesPerAxis.z;
 			var maxTriangleCount = numVoxels * 5;
 			trianglesBuffer = new ComputeBuffer(maxTriangleCount, Marshal.SizeOf(typeof(Triangle)), ComputeBufferType.Append);
-			triangleShader.SetBuffer(0, trianglesID, trianglesBuffer);
-			triangleShader.SetInt(typeToHandleID, (int) pointType);
+			marchingCubesTriangles.SetBuffer(kernel, trianglesID, trianglesBuffer);
+			marchingCubesTriangles.SetInt(typeToHandleID, (int) pointType);
 			triCountBuffer = new ComputeBuffer(1, sizeof(int), ComputeBufferType.Raw);
 		}
 
@@ -110,15 +112,15 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		}
 
 		private void InitTextures(RenderTexture pointsBuffer, RenderTexture types) {
-			triangleShader.SetInts(numPointsPerAxisID, NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z);
-			triangleShader.SetTexture(0, pointsID, pointsBuffer);
-			triangleShader.SetTexture(0, typesID, types);
+			marchingCubesTriangles.SetInts(numPointsPerAxisID, NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z);
+			marchingCubesTriangles.SetTexture(kernel, pointsID, pointsBuffer);
+			marchingCubesTriangles.SetTexture(kernel, typesID, types);
 		}
 		
 		private void GenerateTriangles() {
 			var numberOfCubesPerAxis = NumPointsPerAxis - Vector3Int.one;
 			trianglesBuffer.SetCounterValue(0);
-			ComputeHelper.Dispatch(triangleShader, numberOfCubesPerAxis.x, numberOfCubesPerAxis.y, numberOfCubesPerAxis.z);
+			ComputeHelper.Dispatch(marchingCubesTriangles, numberOfCubesPerAxis.x, numberOfCubesPerAxis.y, numberOfCubesPerAxis.z, kernel);
 		}
 
 		private async Awaitable<Mesh> GenerateMarchingMeshAsync() {
