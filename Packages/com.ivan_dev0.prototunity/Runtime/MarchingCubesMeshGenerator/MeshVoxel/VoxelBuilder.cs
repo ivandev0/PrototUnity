@@ -5,12 +5,13 @@ using UnityEngine.Events;
 
 namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 	public class VoxelBuilder : AbstractVoxelBuilder {
-		[SerializeField] private ComputeShader voxelShader;
+		[SerializeField] private ComputeShader voxelBuilder;
 		
 		private struct Voxel {
 			private Vector3Int id;
 		}
 
+		private int kernel;
 		private ComputeBuffer voxelsBuffer;
 		private ComputeBuffer modifiedCellsCountBuffer;
 
@@ -31,6 +32,7 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		private static readonly int numPointsPerAxisID = Shader.PropertyToID("numPointsPerAxis");
 
 		protected override void BeforePointGeneration() {
+			kernel = voxelBuilder.FindKernel("VoxelBuilderMain");
 			CreateBuffers();
 		}
 
@@ -50,19 +52,19 @@ namespace PrototUnity.MarchingCubesMeshGenerator.MeshVoxel {
 		}
 
 		private void InitTextures() {
-			voxelShader.SetTexture(0, pointsID, pointsGenerator.pointsBuffer);
-			voxelShader.SetTexture(0, typesID, pointsGenerator.pointsTypeBuffer);
-			voxelShader.SetTexture(0, dugAreaID, pointsGenerator.dugBuffer);
+			voxelBuilder.SetTexture(kernel, pointsID, pointsGenerator.pointsBuffer);
+			voxelBuilder.SetTexture(kernel, typesID, pointsGenerator.pointsTypeBuffer);
+			voxelBuilder.SetTexture(kernel, dugAreaID, pointsGenerator.dugBuffer);
 		}
 
 		private void GenerateVoxels() {
 			voxelsBuffer.SetCounterValue(0);
-			voxelShader.SetBuffer(0, voxelsID, voxelsBuffer);
-			voxelShader.SetInts(numPointsPerAxisID, NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z);
-			voxelShader.SetBool(showOnlyCavesID, showOnlyCaves);
-			voxelShader.SetInt(typeToRenderID, (int)pointTypeToRender);
-			
-			ComputeHelper.Dispatch(voxelShader, NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z);
+			voxelBuilder.SetBuffer(kernel, voxelsID, voxelsBuffer);
+			voxelBuilder.SetInts(numPointsPerAxisID, NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z);
+			voxelBuilder.SetBool(showOnlyCavesID, showOnlyCaves);
+			voxelBuilder.SetInt(typeToRenderID, (int)pointTypeToRender);
+
+			ComputeHelper.Dispatch(voxelBuilder, NumPointsPerAxis.x, NumPointsPerAxis.y, NumPointsPerAxis.z, kernel);
 			OnVoxelsBuilt(voxelsBuffer);
 		}
 

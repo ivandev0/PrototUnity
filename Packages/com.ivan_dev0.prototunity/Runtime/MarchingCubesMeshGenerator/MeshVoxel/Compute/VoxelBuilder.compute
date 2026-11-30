@@ -1,4 +1,4 @@
-#pragma kernel CSMain
+#pragma kernel VoxelBuilderMain
 
 #include "Packages/com.ivan_dev0.prototunity/Runtime/MarchingCubesMeshGenerator/MeshVoxel/Compute/VoxelUtils.hlsl"
 
@@ -69,7 +69,7 @@ bool isCaveVoxel(uint3 coord)
 }
 
 [numthreads(8,8,8)]
-void CSMain(uint3 id : SV_DispatchThreadID)
+void VoxelBuilderMain(uint3 id : SV_DispatchThreadID)
 {
     if (any(id >= numPointsPerAxis))
     {

@@ -324,7 +324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MeshVoxel.VoxelBuilder
   pointsGenerator: {fileID: 2120854194}
   pointTypeToRender: 2
-  voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
+  voxelBuilder: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
 --- !u!1 &744395678
 GameObject:
   m_ObjectHideFlags: 0
@@ -637,7 +637,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PrototUnity::PrototUnity.MarchingCubesMeshGenerator.MeshVoxel.VoxelBuilder
   pointsGenerator: {fileID: 2120854194}
   pointTypeToRender: 1
-  voxelShader: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
+  voxelBuilder: {fileID: 7200000, guid: a55911b9b5004b8595b531b9b41a1489, type: 3}
 --- !u!1 &2124394553
 GameObject:
   m_ObjectHideFlags: 0
