@@ -13,7 +13,9 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		[SerializeField] private Vector3Int numPointsPerAxis;
 		[SerializeField] private Vector3 boundSize = Vector3.one;
 		
-		[SerializeField] private ComputeShader editShader;
+		[SerializeField] private ComputeShader editTexture;
+
+		private int kernel;
 		
 		public Vector3 BoundSize => boundSize;
 		public Vector3Int NumPointsPerAxis => numPointsPerAxis;
@@ -52,6 +54,10 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 		private static readonly int deltaTimeID = Shader.PropertyToID("deltaTime");
 		private static readonly int weightID = Shader.PropertyToID("weight");
 
+		private void OnEnable() {
+			kernel = editTexture.FindKernel("EditTextureMain");
+		}
+
 		private void OnDisable() {
 			ReleaseBuffers();
 		}
@@ -73,15 +79,15 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			dugBuffer = TextureUtils.CreateClearTexture(
 				pointsBuffer.width, pointsBuffer.height, pointsBuffer.volumeDepth, GraphicsFormat.R8_UInt, "DugTexture3D"
 			);
-			editShader.SetTexture(0, pointsID, pointsBuffer);
-			editShader.SetTexture(0, typesID, pointsTypeBuffer);
-			editShader.SetTexture(0, dugAreaID, dugBuffer);
+			editTexture.SetTexture(kernel, pointsID, pointsBuffer);
+			editTexture.SetTexture(kernel, typesID, pointsTypeBuffer);
+			editTexture.SetTexture(kernel, dugAreaID, dugBuffer);
 			
 			var numberOfCubesPerAxis = NumPointsPerAxis - Vector3Int.one;
 			var numVoxels = numberOfCubesPerAxis.x * numberOfCubesPerAxis.y * numberOfCubesPerAxis.z;
 
 			modifiedCellsBuffer = new ComputeBuffer(numVoxels, Marshal.SizeOf<Modification>(), ComputeBufferType.Append);
-			editShader.SetBuffer(0, modifiedCellsID, modifiedCellsBuffer);
+			editTexture.SetBuffer(kernel, modifiedCellsID, modifiedCellsBuffer);
 			
 			foreach (var textureGenerator in textureGenerators) { 
 				textureGenerator.GenerateTexture(pointsBuffer, pointsTypeBuffer); 
@@ -100,14 +106,14 @@ namespace PrototUnity.MarchingCubesMeshGenerator {
 			var worldSizeInOnePixel = VectorUtils.Divide(boundsSize, textureSize);
 			var terraformPixelRadius = VectorUtils.Divide(terraformRadius, worldSizeInOnePixel).CeilToInt();
 			var texturePosition = GetTexturePosition(point, textureSize, boundsSize);
-			editShader.SetInt(typeToModifyID, (int) type);
-			editShader.SetInts(textureSizeID, textureSize.x, textureSize.y, textureSize.z);
-			editShader.SetInts(brushCenterID, texturePosition.x, texturePosition.y, texturePosition.z);
-			editShader.SetInts(brushRadiusID, terraformPixelRadius.x, terraformPixelRadius.y, terraformPixelRadius.z);
-			editShader.SetFloat(deltaTimeID, Time.deltaTime);
-			editShader.SetFloat(weightID, terraformWeight);
+			editTexture.SetInt(typeToModifyID, (int) type);
+			editTexture.SetInts(textureSizeID, textureSize.x, textureSize.y, textureSize.z);
+			editTexture.SetInts(brushCenterID, texturePosition.x, texturePosition.y, texturePosition.z);
+			editTexture.SetInts(brushRadiusID, terraformPixelRadius.x, terraformPixelRadius.y, terraformPixelRadius.z);
+			editTexture.SetFloat(deltaTimeID, Time.deltaTime);
+			editTexture.SetFloat(weightID, terraformWeight);
 			
-			ComputeHelper.Dispatch(editShader, textureSize.x, textureSize.y, textureSize.z);
+			ComputeHelper.Dispatch(editTexture, textureSize.x, textureSize.y, textureSize.z, kernel);
 		
 			PointsGeneratedEvent.Invoke(type, GenerationType.Terraform);
 			modifiedCellsBuffer.SetCounterValue(0);

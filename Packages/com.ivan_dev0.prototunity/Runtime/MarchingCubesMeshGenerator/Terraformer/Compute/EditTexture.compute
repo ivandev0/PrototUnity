@@ -1,4 +1,4 @@
-#pragma kernel CSMain
+#pragma kernel EditTextureMain
 
 #include "Packages/com.ivan_dev0.prototunity/Runtime/MarchingCubesMeshGenerator/MeshVoxel/Compute/TexturePointTypes.hlsl"
 
@@ -56,7 +56,7 @@ void fillDugTexture(uint3 id, float oldValue, float newValue)
 }
 
 [numthreads(8,8,8)]
-void CSMain(int3 id : SV_DispatchThreadID)
+void EditTextureMain(int3 id : SV_DispatchThreadID)
 {
     const int borderSize = 1;
     if (any(id >= int3(textureSize) - borderSize)) {

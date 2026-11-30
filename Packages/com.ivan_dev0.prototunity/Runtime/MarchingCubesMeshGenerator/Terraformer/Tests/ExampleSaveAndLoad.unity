@@ -612,7 +612,7 @@ MonoBehaviour:
   textureUpdaters: []
   numPointsPerAxis: {x: 100, y: 100, z: 100}
   boundSize: {x: 5, y: 5, z: 5}
-  editShader: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
+  editTexture: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
 --- !u!114 &1655344330
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -946,7 +946,7 @@ MonoBehaviour:
   textureUpdaters: []
   numPointsPerAxis: {x: 100, y: 100, z: 100}
   boundSize: {x: 5, y: 5, z: 5}
-  editShader: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
+  editTexture: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
 --- !u!114 &2120854195
 MonoBehaviour:
   m_ObjectHideFlags: 0

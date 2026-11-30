@@ -561,7 +561,7 @@ MonoBehaviour:
   - {fileID: 249073863}
   numPointsPerAxis: {x: 50, y: 50, z: 50}
   boundSize: {x: 5, y: 5, z: 5}
-  editShader: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
+  editTexture: {fileID: 7200000, guid: f3120fb0b0354e09abeb6a6b5ec7d848, type: 3}
 --- !u!114 &2120854195
 MonoBehaviour:
   m_ObjectHideFlags: 0
